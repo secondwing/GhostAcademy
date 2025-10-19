@@ -1,0 +1,48 @@
+// @CODE:NODE-001:UI | SPEC: .moai/specs/SPEC-NODE-001/spec.md
+/**
+ * Node API Client
+ *
+ * Backend API와 통신하기 위한 HTTP 클라이언트
+ */
+import axios from 'axios';
+
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+
+export interface Node {
+  _id?: string;
+  title: string;
+  content: string;
+  type: string;
+  tags?: string[];
+  createdAt?: Date;
+  updatedAt?: Date;
+}
+
+export const nodeApi = {
+  /**
+   * 노드 목록 조회
+   */
+  getAll: () => axios.get<{ nodes: Node[] }>(`${API_URL}/api/nodes`),
+
+  /**
+   * 노드 생성
+   */
+  create: (data: Omit<Node, '_id' | 'createdAt' | 'updatedAt'>) =>
+    axios.post<Node>(`${API_URL}/api/nodes`, data),
+
+  /**
+   * 노드 조회
+   */
+  getById: (id: string) => axios.get<Node>(`${API_URL}/api/nodes/${id}`),
+
+  /**
+   * 노드 수정
+   */
+  update: (id: string, data: Partial<Omit<Node, '_id' | 'createdAt' | 'updatedAt'>>) =>
+    axios.put<Node>(`${API_URL}/api/nodes/${id}`, data),
+
+  /**
+   * 노드 삭제
+   */
+  delete: (id: string) => axios.delete(`${API_URL}/api/nodes/${id}`),
+};

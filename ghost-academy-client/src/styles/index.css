@@ -1,0 +1,294 @@
+/* Ghost Academy - Global Styles */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f5f5f5;
+  color: #333;
+  line-height: 1.6;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin-bottom: 0.5em;
+  font-weight: 600;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+textarea {
+  font-family: inherit;
+}
+
+/* LoadingSpinner Component */
+.spinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  color: #666;
+  font-size: 16px;
+}
+
+.spinner::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #333;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* NodeCard Component */
+.node-card {
+  display: block;
+  padding: 20px;
+  margin-bottom: 16px;
+  background-color: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.2s ease;
+}
+
+.node-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-color: #333;
+  transform: translateY(-2px);
+}
+
+.node-card h3 {
+  margin: 0 0 12px 0;
+  font-size: 18px;
+  color: #333;
+}
+
+.node-card p {
+  margin: 4px 0;
+  font-size: 14px;
+  color: #666;
+}
+
+/* Header Component */
+header {
+  background-color: #fff;
+  border-bottom: 1px solid #e0e0e0;
+  padding: 16px 24px;
+  margin-bottom: 24px;
+}
+
+header nav {
+  display: flex;
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+header nav a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  font-size: 16px;
+  transition: color 0.2s ease;
+}
+
+header nav a:hover {
+  color: #666;
+}
+
+/* HomePage Component */
+.home-page {
+  max-width: 800px;
+  margin: 80px auto;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.home-page h1 {
+  font-size: 48px;
+  margin-bottom: 24px;
+  color: #333;
+}
+
+.home-page p {
+  font-size: 20px;
+  color: #666;
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+
+.primary-button {
+  display: inline-block;
+  padding: 14px 32px;
+  background-color: #333;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.primary-button:hover {
+  background-color: #555;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* NodeListPage Component */
+.node-list-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.node-list-page h1 {
+  font-size: 32px;
+  margin-bottom: 24px;
+  color: #333;
+}
+
+.node-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.error-message,
+.empty-message {
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+}
+
+.error-message p {
+  font-size: 18px;
+  color: #e74c3c;
+}
+
+.empty-message p {
+  font-size: 18px;
+}
+
+/* NodeDetailPage Component */
+.node-detail-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.page-header {
+  margin-bottom: 30px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 16px;
+  text-decoration: none;
+  color: #666;
+  font-size: 14px;
+  transition: color 0.2s ease;
+}
+
+.back-link:hover {
+  color: #333;
+}
+
+.node-detail-page h1 {
+  font-size: 36px;
+  margin-bottom: 16px;
+  color: #333;
+}
+
+.node-meta {
+  display: flex;
+  gap: 16px;
+  font-size: 14px;
+  color: #666;
+}
+
+.node-type,
+.node-date {
+  padding: 4px 8px;
+  background-color: #f5f5f5;
+  border-radius: 4px;
+}
+
+.node-content {
+  margin-top: 24px;
+}
+
+.not-found-message {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.not-found-message h2 {
+  font-size: 24px;
+  color: #333;
+  margin-bottom: 16px;
+}
+
+.not-found-message p {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 24px;
+}
+
+.not-found-message a {
+  color: #333;
+  text-decoration: underline;
+}
+
+/* NotFoundPage Component */
+.not-found-page {
+  max-width: 600px;
+  margin: 100px auto;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.not-found-page h1 {
+  font-size: 120px;
+  font-weight: bold;
+  color: #e0e0e0;
+  margin: 0;
+  line-height: 1;
+}
+
+.not-found-page h2 {
+  font-size: 32px;
+  color: #333;
+  margin: 24px 0 16px;
+}
+
+.not-found-page p {
+  font-size: 18px;
+  color: #666;
+  margin-bottom: 32px;
+}
