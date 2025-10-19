@@ -1,7 +1,7 @@
 ---
 id: FORM-001
-version: 0.0.1
-status: draft
+version: 0.1.0
+status: completed
 created: 2025-10-19
 updated: 2025-10-19
 author: @moon
@@ -29,6 +29,27 @@ scope:
 # @SPEC:FORM-001: 노드 생성/수정/삭제 폼 컴포넌트
 
 ## HISTORY
+
+### v0.1.0 (2025-10-19)
+- **IMPLEMENTATION COMPLETED**: TDD 구현 완료 (RED-GREEN-REFACTOR)
+- **AUTHOR**: @moon
+- **COMMITS**:
+  - 🔴 RED: FORM-001 테스트 작성 (8eea274)
+  - 🟢 GREEN: FORM-001 구현 완료 (6bf92e3)
+- **TAG CHAIN**: @SPEC:FORM-001 → @TEST:FORM-001 (5 files) → @CODE:FORM-001 (6 files)
+- **COVERAGE**: 100% TAG 체인 완전성 확인
+- **TEST RESULTS**: 41/41 테스트 통과 (100%)
+- **SCOPE**:
+  - 생성 페이지: NodeCreatePage.tsx + NodeCreatePage.test.tsx
+  - 수정 페이지: NodeEditPage.tsx + NodeEditPage.test.tsx
+  - 폼 컴포넌트: NodeForm.tsx + NodeForm.test.tsx
+  - 삭제 모달: DeleteConfirmModal.tsx + DeleteConfirmModal.test.tsx
+  - 검증 스키마: nodeForm.ts + nodeForm.test.ts
+  - API 클라이언트: nodes.ts
+- **LIBRARIES**:
+  - react-hook-form: 7.65.0 (폼 관리)
+  - zod: 4.1.12 (검증 스키마)
+  - @hookform/resolvers: 5.2.2 (React Hook Form + Zod 통합)
 
 ### v0.0.1 (2025-10-19)
 - **INITIAL**: 노드 CRUD 폼 컴포넌트 명세 최초 작성
