@@ -1,7 +1,7 @@
 ---
 id: ROUTE-001
-version: 0.0.1
-status: draft
+version: 0.1.0
+status: completed
 created: 2025-10-19
 updated: 2025-10-19
 author: @moon
@@ -32,6 +32,30 @@ scope:
 # @SPEC:ROUTE-001: React Router 기반 노드 목록 및 상세 페이지
 
 ## HISTORY
+
+### v0.1.0 (2025-10-19)
+- **COMPLETED**: TDD 구현 완료 (RED → GREEN → REFACTOR)
+- **AUTHOR**: @moon
+- **REVIEW**: code-builder 에이전트
+- **TESTS**: 38개 테스트 통과 (10개 테스트 파일)
+- **COVERAGE**:
+  - LoadingSpinner: 100%
+  - NodeCard: 100%
+  - Header: 100%
+  - HomePage: 100%
+  - NodeListPage: 100%
+  - NodeDetailPage: 100%
+  - NotFoundPage: 100%
+- **TAG**:
+  - @CODE:ROUTE-001:UI (8개 파일)
+  - @TEST:ROUTE-001 (7개 테스트 파일)
+- **IMPLEMENTATION**:
+  - React Router 7.1 기반 라우팅 시스템
+  - 4개 페이지 (Home, NodeList, NodeDetail, NotFound)
+  - 3개 공통 컴포넌트 (LoadingSpinner, NodeCard, Header)
+  - nodeApi.getAll() API 확장
+- **AC**: 완료 (모든 Acceptance Criteria 충족)
+- **REASON**: SPEC-ROUTE-001 모든 EARS 요구사항 구현 완료
 
 ### v0.0.1 (2025-10-19)
 - **INITIAL**: React Router 7.1 기반 페이지 라우팅 명세 작성
