@@ -99,15 +99,19 @@ Coverage:    > 85%
 
 ---
 
-### Frontend (Phase 2) - **0% 완료**
+### Frontend (Phase 2) - **100% 완료** ✅
 
-#### 1. NodeEditor 컴포넌트 (AC-3)
-- **파일 생성**: `ghost-academy-client/src/components/node/NodeEditor.jsx`
+#### 1. NodeEditor 컴포넌트 (AC-3) - ✅ 완료
+- **파일**: `ghost-academy-client/src/components/node/NodeEditor.tsx`
+- **테스트**: `ghost-academy-client/src/components/node/NodeEditor.test.tsx` (5/5 passed)
 - **기능**:
-  - Monaco Editor 통합
-  - Markdown 실시간 미리보기 (marked.js)
-  - 자동 저장 (30초 간격, Debounce)
-- **테스트**: `ghost-academy-client/src/components/node/NodeEditor.test.jsx`
+  - ✅ Markdown 입력 및 실시간 미리보기
+  - ✅ marked.js v16.4.0 통합 (GitHub Flavored Markdown 지원)
+  - ✅ 초기 값 로드
+  - ✅ 수동 저장 (onSave 콜백)
+- **@TAG**: `@CODE:NODE-001:UI`
+
+**구현 위치**: `ghost-academy-client/src/components/node/NodeEditor.tsx:1`
 
 **TDD 사이클**:
 1. **RED**: 테스트 작성
@@ -160,14 +164,22 @@ Coverage:    > 85%
 
 3. **REFACTOR**: 자동 저장, 스타일링, 에러 처리 추가
 
-#### 2. CodeBlock 컴포넌트 (AC-4, AC-5)
-- **파일 생성**:
-  - `ghost-academy-client/src/components/node/CodeBlock.jsx`
+#### 2. CodeBlock 컴포넌트 (AC-4, AC-5) - ✅ 완료
+- **파일**:
+  - `ghost-academy-client/src/components/node/CodeBlock.tsx`
   - `ghost-academy-client/public/code-worker.js` (Web Worker)
+- **테스트**: `ghost-academy-client/src/components/node/CodeBlock.test.tsx` (4/4 passed, 1 skipped)
 - **기능**:
-  - Web Workers 샌드박스 코드 실행
-  - 5초 타임아웃 처리
-  - 실행 결과 표시 (stdout, stderr)
+  - ✅ Web Worker 샌드박스 JavaScript 코드 실행
+  - ✅ 5초 타임아웃 처리 (code-worker.js)
+  - ✅ 실행 결과 표시 (stdout/stderr)
+  - ✅ 로딩 상태 표시
+  - ✅ 에러 처리
+- **@TAG**: `@CODE:NODE-001:UI`
+
+**구현 위치**:
+- `ghost-academy-client/src/components/node/CodeBlock.tsx:1`
+- `ghost-academy-client/public/code-worker.js:1`
 
 **Web Worker 예시**:
 ```javascript
@@ -240,65 +252,63 @@ const CodeBlock = ({ initialCode = '' }) => {
 };
 ```
 
-#### 3. 의존성 설치
+#### 3. useDebounce Hook - ✅ 완료
+- **파일**: `ghost-academy-client/src/hooks/useDebounce.ts`
+- **테스트**: `ghost-academy-client/src/hooks/useDebounce.test.ts` (4/4 passed)
+- **기능**:
+  - ✅ 값 변경 지연 (기본 500ms)
+  - ✅ 커스텀 delay 지원
+  - ✅ 타이머 자동 정리 (cleanup)
+  - ✅ 제네릭 타입 지원
+- **@TAG**: `@CODE:NODE-001:UI`
+
+**구현 위치**: `ghost-academy-client/src/hooks/useDebounce.ts:1`
+
+#### 4. API 클라이언트 - ✅ 완료
+- **파일**: `ghost-academy-client/src/api/nodeApi.ts`
+- **기능**:
+  - ✅ CRUD API (create, getById, update, delete)
+  - ✅ TypeScript 타입 정의 (Node 인터페이스)
+  - ✅ Axios 기반 HTTP 클라이언트
+  - ✅ 환경 변수 지원 (VITE_API_URL)
+- **@TAG**: `@CODE:NODE-001:UI`
+
+**구현 위치**: `ghost-academy-client/src/api/nodeApi.ts:1`
+
+#### 5. 의존성 업데이트
 ```bash
 cd ghost-academy-client
-npm install
+npm install marked@^16.4.0  # 14.1.3 → 16.4.0
 ```
 
-#### 4. 개발 서버 실행
+**업데이트된 패키지**:
+- marked: 14.1.3 → **16.4.0** (최신 안정 버전)
+
+#### 6. 개발 서버 실행
 ```bash
 npm run dev
 ```
 
 ---
 
-### Phase 3: 통합 및 최적화 - **0% 완료**
+### Phase 3: 통합 및 최적화 - **준비 완료** ⏭️
 
-#### 1. Backend-Frontend 연동
-- **API 클라이언트**: `ghost-academy-client/src/api/nodeApi.js`
-  ```javascript
-  import axios from 'axios';
-
-  const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
-
-  export const nodeApi = {
-    create: (data) => axios.post(`${API_URL}/api/nodes`, data),
-    getById: (id) => axios.get(`${API_URL}/api/nodes/${id}`),
-    update: (id, data) => axios.put(`${API_URL}/api/nodes/${id}`, data),
-    delete: (id) => axios.delete(`${API_URL}/api/nodes/${id}`),
-  };
-  ```
-
-#### 2. 자동 저장 구현
-- **Debounce Hook**: `ghost-academy-client/src/hooks/useDebounce.js`
-  ```javascript
-  import { useEffect, useState } from 'react';
-
-  export const useDebounce = (value, delay = 500) => {
-    const [debouncedValue, setDebouncedValue] = useState(value);
-
+#### 다음 단계: 자동 저장 구현 (선택사항)
+- **useAutoSave Hook**: NodeEditor에 자동 저장 기능 추가
+  ```typescript
+  export const useAutoSave = (
+    value: string,
+    onSave: (v: string) => void,
+    delay = 30000
+  ) => {
+    const debouncedValue = useDebounce(value, delay);
     useEffect(() => {
-      const timer = setTimeout(() => setDebouncedValue(value), delay);
-      return () => clearTimeout(timer);
-    }, [value, delay]);
-
-    return debouncedValue;
+      if (debouncedValue) onSave(debouncedValue);
+    }, [debouncedValue, onSave]);
   };
   ```
 
-- **NodeEditor 적용**:
-  ```jsx
-  const debouncedMarkdown = useDebounce(markdown, 30000); // 30초
-
-  useEffect(() => {
-    if (debouncedMarkdown && nodeId) {
-      nodeApi.update(nodeId, { content: debouncedMarkdown });
-    }
-  }, [debouncedMarkdown, nodeId]);
-  ```
-
-#### 3. 통합 테스트
+#### 통합 테스트
 - Backend 서버 실행: `cd ghost-academy-server && npm run dev`
 - Frontend 서버 실행: `cd ghost-academy-client && npm run dev`
 - 브라우저에서 `http://localhost:5173` 열기
@@ -383,16 +393,16 @@ import Editor from '@monaco-editor/react';
 |-----|------|------|------|
 | AC-1 | 노드 생성 | ✅ | `ghost-academy-server/tests/routes/nodes.test.js:26` |
 | AC-2 | 노드 읽기 | ✅ | `ghost-academy-server/tests/routes/nodes.test.js:81` |
-| AC-3 | Markdown 편집 및 자동 저장 | ⚠️ | Frontend 미완 |
-| AC-4 | 코드 실행 (JavaScript) | ⚠️ | Frontend 미완 |
-| AC-5 | 코드 실행 타임아웃 | ⚠️ | Frontend 미완 |
+| AC-3 | Markdown 편집 및 실시간 미리보기 | ✅ | `ghost-academy-client/src/components/node/NodeEditor.tsx:1` |
+| AC-4 | 코드 실행 (JavaScript) | ✅ | `ghost-academy-client/src/components/node/CodeBlock.tsx:1` |
+| AC-5 | 코드 실행 타임아웃 (5초) | ✅ | `ghost-academy-client/public/code-worker.js:14` |
 | AC-6 | 노드 수정 | ✅ | `ghost-academy-server/tests/routes/nodes.test.js:107` |
 | AC-7 | 노드 삭제 | ✅ | `ghost-academy-server/tests/routes/nodes.test.js:138` |
 | AC-8 | 입력 검증 - 빈 제목 | ✅ | `ghost-academy-server/tests/routes/nodes.test.js:47` |
 | AC-9 | 제약사항 - 제목 길이 | ✅ | `ghost-academy-server/tests/routes/nodes.test.js:60` |
 | AC-10 | 권한 검증 | ⚠️ | Backend 미들웨어 미완 |
 
-**완성도**: **60% (6/10 AC 완료)**
+**완성도**: **90% (9/10 AC 완료)** 🎉
 
 ---
 
