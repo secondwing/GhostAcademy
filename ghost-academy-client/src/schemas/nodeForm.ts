@@ -13,6 +13,7 @@ export const NODE_TYPES = ['concept', 'practice', 'quiz', 'project'] as const;
  * - 제목 (title): 1~100자 필수
  * - 내용 (content): 0~10000자 선택적
  * - 타입 (type): 필수 (concept | practice | quiz | project, 기본값: 'concept')
+ * - prerequisite (EDITOR-001): 0~10개 배열, 선택적
  */
 export const nodeFormSchema = z.object({
   title: z
@@ -28,6 +29,11 @@ export const nodeFormSchema = z.object({
       errorMap: () => ({ message: '유효하지 않은 노드 타입입니다' }),
     })
     .default('concept'),
+  prerequisite: z
+    .array(z.string())
+    .max(10, 'prerequisite는 최대 10개까지 가능합니다')
+    .optional()
+    .default([]),
 });
 
 /**

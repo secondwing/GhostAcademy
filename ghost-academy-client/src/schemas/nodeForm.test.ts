@@ -6,34 +6,34 @@ describe('nodeFormSchema', () => {
   describe('유효한 입력값 검증', () => {
     it('노드명만 입력한 경우 검증 성공', () => {
       const validData = {
-        name: '테스트 노드',
+        title: '테스트 노드',
       };
 
       const result = nodeFormSchema.safeParse(validData);
       expect(result.success).toBe(true);
       if (result.success) {
-        expect(result.data.name).toBe('테스트 노드');
-        expect(result.data.description).toBeUndefined();
+        expect(result.data.title).toBe('테스트 노드');
+        expect(result.data.content).toBe('');
       }
     });
 
     it('노드명과 설명을 모두 입력한 경우 검증 성공', () => {
       const validData = {
-        name: '테스트 노드',
-        description: '테스트 설명입니다.',
+        title: '테스트 노드',
+        content: '테스트 설명입니다.',
       };
 
       const result = nodeFormSchema.safeParse(validData);
       expect(result.success).toBe(true);
       if (result.success) {
-        expect(result.data.name).toBe('테스트 노드');
-        expect(result.data.description).toBe('테스트 설명입니다.');
+        expect(result.data.title).toBe('테스트 노드');
+        expect(result.data.content).toBe('테스트 설명입니다.');
       }
     });
 
     it('100자 노드명 검증 성공', () => {
       const validData = {
-        name: 'a'.repeat(100),
+        title: 'a'.repeat(100),
       };
 
       const result = nodeFormSchema.safeParse(validData);
@@ -42,8 +42,8 @@ describe('nodeFormSchema', () => {
 
     it('500자 설명 검증 성공', () => {
       const validData = {
-        name: '테스트',
-        description: 'a'.repeat(500),
+        title: '테스트',
+        content: 'a'.repeat(500),
       };
 
       const result = nodeFormSchema.safeParse(validData);
@@ -54,7 +54,7 @@ describe('nodeFormSchema', () => {
   describe('노드명 검증 실패', () => {
     it('노드명이 빈 문자열인 경우 검증 실패', () => {
       const invalidData = {
-        name: '',
+        title: '',
       };
 
       expect(() => nodeFormSchema.parse(invalidData)).toThrow();
@@ -64,7 +64,7 @@ describe('nodeFormSchema', () => {
 
     it('노드명이 100자를 초과한 경우 검증 실패', () => {
       const invalidData = {
-        name: 'a'.repeat(101),
+        title: 'a'.repeat(101),
       };
 
       expect(() => nodeFormSchema.parse(invalidData)).toThrow();
@@ -81,10 +81,10 @@ describe('nodeFormSchema', () => {
   });
 
   describe('설명 검증', () => {
-    it('설명이 500자를 초과한 경우 검증 실패', () => {
+    it('설명이 10000자를 초과한 경우 검증 실패', () => {
       const invalidData = {
-        name: '테스트',
-        description: 'a'.repeat(501),
+        title: '테스트',
+        content: 'a'.repeat(10001),
       };
 
       expect(() => nodeFormSchema.parse(invalidData)).toThrow();
@@ -94,8 +94,8 @@ describe('nodeFormSchema', () => {
 
     it('설명이 빈 문자열인 경우 검증 성공 (선택적 필드)', () => {
       const validData = {
-        name: '테스트',
-        description: '',
+        title: '테스트',
+        content: '',
       };
 
       const result = nodeFormSchema.safeParse(validData);
@@ -104,8 +104,8 @@ describe('nodeFormSchema', () => {
 
     it('설명이 undefined인 경우 검증 성공 (선택적 필드)', () => {
       const validData = {
-        name: '테스트',
-        description: undefined,
+        title: '테스트',
+        content: undefined,
       };
 
       const result = nodeFormSchema.safeParse(validData);
@@ -117,12 +117,14 @@ describe('nodeFormSchema', () => {
     it('NodeFormData 타입이 올바르게 추론됨', () => {
       // TypeScript 컴파일 타임 검증
       const data: NodeFormData = {
-        name: '테스트',
-        description: '설명',
+        title: '테스트',
+        content: '설명',
+        type: 'concept',
       };
 
-      expect(data.name).toBeDefined();
-      expect(data.description).toBeDefined();
+      expect(data.title).toBeDefined();
+      expect(data.content).toBeDefined();
+      expect(data.type).toBeDefined();
     });
   });
 });

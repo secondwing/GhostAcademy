@@ -25,6 +25,8 @@
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
     "@monaco-editor/react": "^4.6.0",
+    "@toast-ui/editor": "^3.2.2",
+    "@toast-ui/react-editor": "^3.2.3",
     "axios": "^1.7.9",
     "cytoscape": "^3.30.4",
     "d3": "^7.9.0",
@@ -34,6 +36,7 @@
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-hook-form": "^7.65.0",
+    "react-modal": "^3.14.3",
     "react-router-dom": "^7.1.0",
     "socket.io-client": "^4.8.1",
     "zod": "^4.1.12",
@@ -41,6 +44,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.38.0",
+    "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.1.0",
     "@testing-library/user-event": "^14.6.1",

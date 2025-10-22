@@ -14,6 +14,7 @@ export interface Node {
   content: string;
   type: string;
   tags?: string[];
+  prerequisite?: string[]; // @CODE:EDITOR-001:DATA | 노드 간 의존성 (최대 10개, MongoDB _id)
   createdAt?: Date;
   updatedAt?: Date;
 }

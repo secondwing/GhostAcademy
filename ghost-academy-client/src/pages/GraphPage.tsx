@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { GraphVisualization } from '../components/graph/GraphVisualization';
 import { graphApi } from '../api/graphApi';
-import { convertNodesToD3Format, buildEdgesFromPrerequisites } from '../utils/graphLayout';
+import { convertNodesToD3Format } from '../utils/graphLayout';
 import type { GraphData } from '../types/graph';
 import './GraphPage.css';
 
@@ -78,7 +78,8 @@ export function GraphPage() {
 
   // 데이터 변환
   const d3Nodes = convertNodesToD3Format(graphData.nodes);
-  const d3Edges = buildEdgesFromPrerequisites(graphData.nodes);
+  // Backend에서 이미 prerequisite → edges 변환을 완료해서 보내줌
+  const d3Edges = graphData.edges;
 
   return (
     <div className="graph-page-container">

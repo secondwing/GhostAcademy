@@ -53,6 +53,15 @@
   color: #dc2626;
 }
 
+/* EDITOR-001: 순환 참조 에러 스타일 */
+.node-form-circular-error {
+  padding: 0.75rem 1rem;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 0.375rem;
+  font-weight: 500;
+}
+
 .node-form-actions {
   display: flex;
   justify-content: flex-end;

@@ -59,6 +59,21 @@ const GraphVisualizationComponent: React.FC<GraphVisualizationProps> = ({
     const svg = d3.select(svgRef.current);
     svg.selectAll('*').remove(); // 기존 요소 제거
 
+    // Directed graph를 위한 화살표 마커 정의
+    svg.append('defs').append('marker')
+      .attr('id', 'arrowhead')
+      .attr('viewBox', '-0 -5 10 10')
+      .attr('refX', 28)  // 화살표를 끝 지점에 배치 (노드 반지름 20 + 화살표 길이 8)
+      .attr('refY', 0)
+      .attr('orient', 'auto')
+      .attr('markerWidth', 8)
+      .attr('markerHeight', 8)
+      .attr('xoverflow', 'visible')
+      .append('svg:path')
+      .attr('d', 'M 0,-5 L 10 ,0 L 0,5')
+      .attr('fill', '#94a3b8')
+      .style('stroke', 'none');
+
     // Force Simulation 설정
     const simulation = d3.forceSimulation(nodes as any)
       .force('charge', d3.forceManyBody().strength(-300))
@@ -68,7 +83,7 @@ const GraphVisualizationComponent: React.FC<GraphVisualizationProps> = ({
       .force('center', d3.forceCenter(width / 2, height / 2))
       .force('collide', d3.forceCollide(30));
 
-    // 엣지 그리기
+    // 엣지 그리기 (directed graph - 화살표 추가)
     const link = svg.append('g')
       .selectAll('line')
       .data(edges)
@@ -76,7 +91,8 @@ const GraphVisualizationComponent: React.FC<GraphVisualizationProps> = ({
       .attr('class', 'edge')
       .attr('stroke', '#94a3b8')
       .attr('stroke-width', 2)
-      .attr('stroke-opacity', 0.6);
+      .attr('stroke-opacity', 0.6)
+      .attr('marker-end', 'url(#arrowhead)');  // 화살표 마커 적용
 
     // 노드 그리기
     const node = svg.append('g')
@@ -121,8 +137,21 @@ const GraphVisualizationComponent: React.FC<GraphVisualizationProps> = ({
       link
         .attr('x1', (d: any) => d.source.x)
         .attr('y1', (d: any) => d.source.y)
-        .attr('x2', (d: any) => d.target.x)
-        .attr('y2', (d: any) => d.target.y);
+        .attr('x2', (d: any) => {
+          // 화살표가 노드와 겹치지 않도록 target 노드 반지름만큼 뒤로 이동
+          const dx = d.target.x - d.source.x;
+          const dy = d.target.y - d.source.y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          const nodeRadius = 20;
+          return d.target.x - (dx / distance) * nodeRadius;
+        })
+        .attr('y2', (d: any) => {
+          const dx = d.target.x - d.source.x;
+          const dy = d.target.y - d.source.y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          const nodeRadius = 20;
+          return d.target.y - (dy / distance) * nodeRadius;
+        });
 
       node
         .attr('cx', (d: any) => d.x)

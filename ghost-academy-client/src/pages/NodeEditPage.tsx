@@ -33,9 +33,11 @@ export function NodeEditPage() {
         const response = await nodeApi.getById(id);
         const node = response.data.data;
         setNodeData({
+          _id: node._id,
           title: node.title,
           content: node.content || '',
           type: node.type || 'note',
+          prerequisite: node.prerequisite || [],
         });
         setError(null);
       } catch (err) {

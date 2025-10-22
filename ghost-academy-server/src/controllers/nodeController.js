@@ -35,7 +35,7 @@ export const createNode = async (req, res) => {
     console.log('🟢 POST /api/nodes 요청 받음');
     console.log('🟢 Request body:', req.body);
 
-    const { title, content, type, tags } = req.body;
+    const { title, content, type, tags, prerequisite } = req.body;
 
     // 입력 검증
     if (!title || title.trim() === '') {
@@ -52,6 +52,7 @@ export const createNode = async (req, res) => {
       content: content || '',
       type: type || 'concept',
       tags: tags || [],
+      prerequisite: prerequisite || [], // @CODE:EDITOR-001:DATA | 노드 간 의존성
     });
 
     console.log('🟡 Saving node to MongoDB...');
@@ -123,11 +124,11 @@ export const getNodeById = async (req, res) => {
  */
 export const updateNode = async (req, res) => {
   try {
-    const { title, content, type, tags } = req.body;
+    const { title, content, type, tags, prerequisite } = req.body;
 
     const node = await Node.findByIdAndUpdate(
       req.params.id,
-      { title, content, type, tags },
+      { title, content, type, tags, prerequisite }, // @CODE:EDITOR-001:DATA | prerequisite 업데이트
       { new: true, runValidators: true }
     );
 
