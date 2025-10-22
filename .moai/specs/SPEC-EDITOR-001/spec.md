@@ -1,8 +1,8 @@
 ---
 # 필수 필드 (7개)
 id: EDITOR-001
-version: 0.0.1
-status: draft
+version: 0.1.0
+status: completed
 created: 2025-10-22
 updated: 2025-10-22
 author: @moon
@@ -27,11 +27,15 @@ scope:
   packages:
     - ghost-academy-client/src/components/editor
     - ghost-academy-client/src/pages
+    - ghost-academy-client/src/utils
   files:
     - components/editor/MarkdownEditor.tsx
     - components/editor/NodeLinkModal.tsx
+    - components/form/NodeForm.tsx
     - pages/NodeCreatePage.tsx
     - pages/NodeEditPage.tsx
+    - utils/prerequisiteExtractor.ts
+    - utils/circularRefDetector.ts
 ---
 
 # @SPEC:EDITOR-001: 고급 마크다운 에디터 - Toast UI Editor 기반
@@ -42,6 +46,15 @@ scope:
 - **INITIAL**: Toast UI Editor 기반 고급 마크다운 에디터 SPEC 작성
 - **AUTHOR**: @moon
 - **REASON**: 기존 textarea 기반 에디터의 한계 극복, 노드 간 링크 연결 기능 제공
+
+### v0.1.0 (2025-10-22)
+- **CHANGED**: TDD 구현 완료 (RED/GREEN/REFACTOR 모두 통과)
+- **ADDED**: MarkdownEditor 컴포넌트 및 NodeLinkModal 구현
+- **ADDED**: prerequisite 자동 추출 및 순환 참조 감지 로직
+- **VERIFICATION**: 18/18 테스트 통과, 100% 유틸리티 커버리지
+- **AUTHOR**: @moon
+- **REVIEW**: 승인 완료
+- **RELATED_PR**: feature/SPEC-EDITOR-001
 
 ---
 
