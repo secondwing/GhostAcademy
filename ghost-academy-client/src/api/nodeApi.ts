@@ -18,31 +18,41 @@ export interface Node {
   updatedAt?: Date;
 }
 
+interface ApiResponse<T> {
+  success: boolean;
+  data: T;
+}
+
+interface NodesData {
+  nodes: Node[];
+  count: number;
+}
+
 export const nodeApi = {
   /**
    * 노드 목록 조회
    */
-  getAll: () => axios.get<{ nodes: Node[] }>(`${API_URL}/api/nodes`),
+  getAll: () => axios.get<ApiResponse<NodesData>>(`${API_URL}/api/nodes`),
 
   /**
    * 노드 생성
    */
   create: (data: Omit<Node, '_id' | 'createdAt' | 'updatedAt'>) =>
-    axios.post<Node>(`${API_URL}/api/nodes`, data),
+    axios.post<ApiResponse<Node>>(`${API_URL}/api/nodes`, data),
 
   /**
    * 노드 조회
    */
-  getById: (id: string) => axios.get<Node>(`${API_URL}/api/nodes/${id}`),
+  getById: (id: string) => axios.get<ApiResponse<Node>>(`${API_URL}/api/nodes/${id}`),
 
   /**
    * 노드 수정
    */
   update: (id: string, data: Partial<Omit<Node, '_id' | 'createdAt' | 'updatedAt'>>) =>
-    axios.put<Node>(`${API_URL}/api/nodes/${id}`, data),
+    axios.put<ApiResponse<Node>>(`${API_URL}/api/nodes/${id}`, data),
 
   /**
    * 노드 삭제
    */
-  delete: (id: string) => axios.delete(`${API_URL}/api/nodes/${id}`),
+  delete: (id: string) => axios.delete<ApiResponse<{ message: string; data: Node }>>(`${API_URL}/api/nodes/${id}`),
 };

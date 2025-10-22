@@ -2,11 +2,13 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { nodeFormSchema, type NodeFormData } from '../../schemas/nodeForm';
+import './NodeForm.css';
 
 interface NodeFormProps {
   mode: 'create' | 'edit';
   onSubmit: (data: NodeFormData) => Promise<void>;
   initialData?: NodeFormData;
+  onCancel?: () => void;
 }
 
 /**
@@ -15,15 +17,16 @@ interface NodeFormProps {
  * @param mode - 'create' (생성) 또는 'edit' (수정)
  * @param onSubmit - 폼 제출 시 호출되는 콜백
  * @param initialData - 초기 데이터 (수정 모드에서 사용)
+ * @param onCancel - 취소 버튼 클릭 시 호출되는 콜백 (선택)
  */
-export function NodeForm({ mode, onSubmit, initialData }: NodeFormProps) {
+export function NodeForm({ mode, onSubmit, initialData, onCancel }: NodeFormProps) {
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<NodeFormData>({
     resolver: zodResolver(nodeFormSchema),
-    defaultValues: initialData || { name: '', description: '' },
+    defaultValues: initialData || { title: '', content: '', type: 'concept' },
   });
 
   const submitHandler = async (data: NodeFormData) => {
@@ -34,63 +37,65 @@ export function NodeForm({ mode, onSubmit, initialData }: NodeFormProps) {
   const loadingText = '저장 중...';
 
   return (
-    <form onSubmit={handleSubmit(submitHandler)} className="space-y-6">
-      {/* 노드명 입력 필드 */}
-      <div>
-        <label
-          htmlFor="name"
-          className="block text-sm font-medium text-gray-700 mb-1"
-        >
-          노드명 *
+    <form onSubmit={handleSubmit(submitHandler)} className="node-form">
+      {/* 제목 입력 필드 */}
+      <div className="node-form-field">
+        <label htmlFor="title" className="node-form-label">
+          제목 *
         </label>
         <input
-          id="name"
+          id="title"
           type="text"
-          {...register('name')}
-          aria-invalid={errors.name ? 'true' : 'false'}
-          aria-describedby={errors.name ? 'name-error' : undefined}
-          className={`w-full px-3 py-2 border rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-            errors.name ? 'border-red-500' : 'border-gray-300'
-          }`}
+          {...register('title')}
+          aria-invalid={errors.title ? 'true' : 'false'}
+          aria-describedby={errors.title ? 'title-error' : undefined}
+          className={`node-form-input ${errors.title ? 'node-form-input-error' : ''}`}
         />
-        {errors.name && (
-          <p id="name-error" className="mt-1 text-sm text-red-600">
-            {errors.name.message}
+        {errors.title && (
+          <p id="title-error" className="node-form-error-message">
+            {errors.title.message}
           </p>
         )}
       </div>
 
-      {/* 설명 입력 필드 */}
-      <div>
-        <label
-          htmlFor="description"
-          className="block text-sm font-medium text-gray-700 mb-1"
-        >
-          설명 (선택)
+      {/* 내용 입력 필드 */}
+      <div className="node-form-field">
+        <label htmlFor="content" className="node-form-label">
+          내용 (선택)
         </label>
         <textarea
-          id="description"
-          rows={3}
-          {...register('description')}
-          aria-invalid={errors.description ? 'true' : 'false'}
-          aria-describedby={errors.description ? 'description-error' : undefined}
-          className={`w-full px-3 py-2 border rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 ${
-            errors.description ? 'border-red-500' : 'border-gray-300'
-          }`}
+          id="content"
+          rows={5}
+          {...register('content')}
+          aria-invalid={errors.content ? 'true' : 'false'}
+          aria-describedby={errors.content ? 'content-error' : undefined}
+          className={`node-form-textarea ${errors.content ? 'node-form-textarea-error' : ''}`}
         />
-        {errors.description && (
-          <p id="description-error" className="mt-1 text-sm text-red-600">
-            {errors.description.message}
+        {errors.content && (
+          <p id="content-error" className="node-form-error-message">
+            {errors.content.message}
           </p>
         )}
       </div>
 
+      {/* 타입 숨김 필드 */}
+      <input type="hidden" {...register('type')} />
+
       {/* 제출 버튼 */}
-      <div className="flex justify-end">
+      <div className="node-form-actions">
+        {onCancel && (
+          <button
+            type="button"
+            onClick={onCancel}
+            className="btn btn-ghost"
+          >
+            취소
+          </button>
+        )}
         <button
           type="submit"
           disabled={isSubmitting}
-          className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="btn btn-primary"
         >
           {isSubmitting ? loadingText : buttonText}
         </button>

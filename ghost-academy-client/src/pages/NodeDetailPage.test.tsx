@@ -12,10 +12,10 @@ vi.mock('../api/nodeApi', () => ({
   },
 }));
 
-// NodeEditor mock (이미 NODE-001에서 테스트 완료)
-vi.mock('../components/node/NodeEditor', () => ({
-  default: ({ initialValue }: { initialValue: string }) => (
-    <div data-testid="node-editor">{initialValue}</div>
+// MarkdownRenderer mock (렌더링 전용 컴포넌트)
+vi.mock('../components/node/MarkdownRenderer', () => ({
+  MarkdownRenderer: ({ content }: { content: string }) => (
+    <div className="markdown-renderer">{content}</div>
   ),
 }));
 
@@ -52,7 +52,7 @@ describe('NodeDetailPage', () => {
       content: 'Test content for node',
       createdAt: new Date('2025-10-19'),
     };
-    vi.mocked(nodeApi.getById).mockResolvedValue({ data: mockNode });
+    vi.mocked(nodeApi.getById).mockResolvedValue({ data: { data: mockNode } });
 
     // When: NodeDetailPage 렌더링
     render(
@@ -63,10 +63,11 @@ describe('NodeDetailPage', () => {
       </MemoryRouter>
     );
 
-    // Then: 노드 제목 및 에디터 표시
+    // Then: 노드 제목 및 렌더링된 콘텐츠 표시
     await waitFor(() => {
       expect(screen.getByText('Test Node')).toBeInTheDocument();
-      expect(screen.getByTestId('node-editor')).toBeInTheDocument();
+      const markdownRenderer = document.querySelector('.markdown-renderer');
+      expect(markdownRenderer).toBeInTheDocument();
     });
   });
 
@@ -117,7 +118,7 @@ describe('NodeDetailPage', () => {
       content: 'Test content',
       createdAt: new Date('2025-10-19'),
     };
-    vi.mocked(nodeApi.getById).mockResolvedValue({ data: mockNode });
+    vi.mocked(nodeApi.getById).mockResolvedValue({ data: { data: mockNode } });
 
     // When: NodeDetailPage 렌더링
     render(

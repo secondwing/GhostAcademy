@@ -2,21 +2,32 @@
 import { z } from 'zod';
 
 /**
+ * 노드 타입 (백엔드 NODE_TYPES와 동기화)
+ */
+export const NODE_TYPES = ['concept', 'practice', 'quiz', 'project'] as const;
+
+/**
  * 노드 폼 검증 스키마
  *
  * SPEC 요구사항:
- * - 노드명: 1~100자 필수
- * - 설명: 0~500자 선택적
+ * - 제목 (title): 1~100자 필수
+ * - 내용 (content): 0~10000자 선택적
+ * - 타입 (type): 필수 (concept | practice | quiz | project, 기본값: 'concept')
  */
 export const nodeFormSchema = z.object({
-  name: z
+  title: z
     .string()
-    .min(1, '노드명은 필수입니다')
-    .max(100, '노드명은 100자 이하여야 합니다'),
-  description: z
+    .min(1, '제목은 필수입니다')
+    .max(100, '제목은 100자 이하여야 합니다'),
+  content: z
     .string()
-    .max(500, '설명은 500자 이하여야 합니다')
-    .optional(),
+    .max(10000, '내용은 10000자 이하여야 합니다')
+    .default(''),
+  type: z
+    .enum(NODE_TYPES, {
+      errorMap: () => ({ message: '유효하지 않은 노드 타입입니다' }),
+    })
+    .default('concept'),
 });
 
 /**

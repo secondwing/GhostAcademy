@@ -153,4 +153,97 @@ describe('@TEST:NODE-001 - Node Model', () => {
       expect(node.tags.length).toBe(0);
     });
   });
+
+  describe('@TEST:GRAPH-001 - prerequisite 필드', () => {
+    test('prerequisite 필드 없이 노드를 생성하면 빈 배열이 기본값으로 설정된다', async () => {
+      const node = new Node({
+        title: 'Test Node',
+        type: 'concept',
+      });
+
+      await node.save();
+      expect(Array.isArray(node.prerequisite)).toBe(true);
+      expect(node.prerequisite.length).toBe(0);
+    });
+
+    test('prerequisite 배열로 노드 ID들을 저장할 수 있다', async () => {
+      const prereqNode1 = new Node({
+        title: 'Prerequisite 1',
+        type: 'concept',
+      });
+      await prereqNode1.save();
+
+      const prereqNode2 = new Node({
+        title: 'Prerequisite 2',
+        type: 'concept',
+      });
+      await prereqNode2.save();
+
+      const mainNode = new Node({
+        title: 'Main Node',
+        type: 'concept',
+        prerequisite: [prereqNode1._id.toString(), prereqNode2._id.toString()],
+      });
+
+      await mainNode.save();
+      expect(Array.isArray(mainNode.prerequisite)).toBe(true);
+      expect(mainNode.prerequisite.length).toBe(2);
+      expect(mainNode.prerequisite[0]).toBe(prereqNode1._id.toString());
+      expect(mainNode.prerequisite[1]).toBe(prereqNode2._id.toString());
+    });
+
+    test('노드가 자기 자신을 prerequisite로 참조하면 ValidationError가 발생한다', async () => {
+      const node = new Node({
+        title: 'Self-referencing Node',
+        type: 'concept',
+      });
+
+      await node.save();
+
+      // 자기 자신을 prerequisite에 추가 시도
+      node.prerequisite = [node._id.toString()];
+
+      let error;
+      try {
+        await node.save();
+      } catch (err) {
+        error = err;
+      }
+
+      expect(error).toBeInstanceOf(mongoose.Error.ValidationError);
+      expect(error.errors.prerequisite).toBeDefined();
+      expect(error.errors.prerequisite.message).toContain(
+        'cannot be its own prerequisite'
+      );
+    });
+
+    test('prerequisite 배열은 최대 10개까지 저장할 수 있다', async () => {
+      const prereqNodes = [];
+      for (let i = 0; i < 11; i++) {
+        const prereqNode = new Node({
+          title: `Prerequisite ${i}`,
+          type: 'concept',
+        });
+        await prereqNode.save();
+        prereqNodes.push(prereqNode._id.toString());
+      }
+
+      const node = new Node({
+        title: 'Node with Many Prerequisites',
+        type: 'concept',
+        prerequisite: prereqNodes,
+      });
+
+      let error;
+      try {
+        await node.save();
+      } catch (err) {
+        error = err;
+      }
+
+      expect(error).toBeInstanceOf(mongoose.Error.ValidationError);
+      expect(error.errors.prerequisite).toBeDefined();
+      expect(error.errors.prerequisite.message).toContain('최대 10개');
+    });
+  });
 });

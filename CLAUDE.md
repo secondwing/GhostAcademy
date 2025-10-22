@@ -1,4 +1,4 @@
-# code_Ghost_Academy - MoAI-Agentic Development Kit
+# {{PROJECT_NAME}} - MoAI-Agentic Development Kit
 
 **SPEC-First TDD Development with Alfred SuperAgent**
 
@@ -602,7 +602,7 @@ version: 0.0.1
 status: draft
 created: 2025-09-15
 updated: 2025-09-15
-author: @@user
+author: @{{AUTHOR}}
 priority: high
 ---
 

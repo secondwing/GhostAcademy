@@ -4,21 +4,49 @@
 import Node from '../models/Node.js';
 
 /**
+ * 모든 노드 조회
+ * @route GET /api/nodes
+ */
+export const getAllNodes = async (_req, res) => {
+  try {
+    const nodes = await Node.find().sort({ createdAt: -1 });
+
+    res.status(200).json({
+      success: true,
+      data: {
+        nodes,
+        count: nodes.length,
+      },
+    });
+  } catch (error) {
+    res.status(500).json({
+      error: 'Internal Server Error',
+      message: '노드 목록 조회 중 오류가 발생했습니다',
+    });
+  }
+};
+
+/**
  * 새 노드 생성
  * @route POST /api/nodes
  */
 export const createNode = async (req, res) => {
   try {
+    console.log('🟢 POST /api/nodes 요청 받음');
+    console.log('🟢 Request body:', req.body);
+
     const { title, content, type, tags } = req.body;
 
     // 입력 검증
     if (!title || title.trim() === '') {
+      console.log('❌ Validation Error: title is empty');
       return res.status(400).json({
         error: 'ValidationError',
         message: '노드 제목은 필수 항목입니다',
       });
     }
 
+    console.log('🟡 Creating new Node...');
     const node = new Node({
       title: title.trim(),
       content: content || '',
@@ -26,13 +54,20 @@ export const createNode = async (req, res) => {
       tags: tags || [],
     });
 
+    console.log('🟡 Saving node to MongoDB...');
     await node.save();
+    console.log('✅ Node saved successfully:', node);
 
     res.status(201).json({
       success: true,
       data: node,
     });
   } catch (error) {
+    console.error('❌ Error in createNode:', error);
+    console.error('❌ Error name:', error.name);
+    console.error('❌ Error message:', error.message);
+    console.error('❌ Error stack:', error.stack);
+
     if (error.name === 'ValidationError') {
       return res.status(400).json({
         error: 'ValidationError',
@@ -43,6 +78,7 @@ export const createNode = async (req, res) => {
     res.status(500).json({
       error: 'Internal Server Error',
       message: '노드 생성 중 오류가 발생했습니다',
+      details: process.env.NODE_ENV === 'development' ? error.message : undefined,
     });
   }
 };

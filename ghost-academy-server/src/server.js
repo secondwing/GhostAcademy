@@ -1,4 +1,5 @@
 // @CODE:NODE-001:INFRA | SPEC: .moai/specs/SPEC-NODE-001/spec.md
+// @CODE:GRAPH-001:INFRA | SPEC: .moai/specs/SPEC-GRAPH-001/spec.md | TEST: tests/routes/graph.test.js
 // Express 서버 진입점
 
 import express from 'express';
@@ -8,6 +9,7 @@ import rateLimit from 'express-rate-limit';
 import dotenv from 'dotenv';
 import connectDatabase from './config/database.js';
 import nodeRoutes from './routes/nodes.js';
+import graphRoutes from './routes/graph.js';
 
 dotenv.config();
 
@@ -34,6 +36,7 @@ const limiter = rateLimit({
 app.use('/api/', limiter);
 
 // Routes
+app.use('/api/nodes/graph', graphRoutes); // Graph routes must be registered before general node routes
 app.use('/api/nodes', nodeRoutes);
 
 // Health Check

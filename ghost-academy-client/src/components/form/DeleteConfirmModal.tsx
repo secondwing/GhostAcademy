@@ -1,5 +1,6 @@
 // @CODE:FORM-001 | SPEC: .moai/specs/SPEC-FORM-001/spec.md | TEST: DeleteConfirmModal.test.tsx
 import { useEffect, useState } from 'react';
+import './DeleteConfirmModal.css';
 
 interface DeleteConfirmModalProps {
   isOpen: boolean;
@@ -73,29 +74,29 @@ export function DeleteConfirmModal({
   return (
     <div
       data-testid="modal-backdrop"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50"
+      className="delete-modal-backdrop"
       onClick={handleBackdropClick}
     >
       <div
-        className="bg-white rounded-lg shadow-xl p-6 max-w-md w-full mx-4"
+        className="delete-modal-content"
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-title"
       >
-        <h2 id="modal-title" className="text-lg font-semibold text-gray-900 mb-2">
+        <h2 id="modal-title" className="delete-modal-title">
           정말 삭제하시겠습니까?
         </h2>
-        <p className="text-sm text-gray-600 mb-6">
-          <span className="font-medium">{nodeName}</span>
+        <p className="delete-modal-message">
+          <span className="node-name">{nodeName}</span>
           {' 노드를 삭제하면 복구할 수 없습니다.'}
         </p>
 
-        <div className="flex justify-end space-x-3">
+        <div className="delete-modal-actions">
           <button
             type="button"
             onClick={onClose}
             disabled={isDeleting}
-            className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="btn btn-ghost"
           >
             취소
           </button>
@@ -103,7 +104,7 @@ export function DeleteConfirmModal({
             type="button"
             onClick={handleConfirm}
             disabled={isDeleting}
-            className="px-4 py-2 text-sm font-medium text-white bg-red-600 border border-transparent rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="btn btn-danger"
           >
             {isDeleting ? '삭제 중...' : '삭제'}
           </button>

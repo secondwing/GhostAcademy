@@ -2,9 +2,9 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { NodeForm } from '../components/form/NodeForm';
-import { DeleteConfirmModal } from '../components/form/DeleteConfirmModal';
-import { getNode, updateNode, deleteNode } from '../api/nodes';
+import { nodeApi } from '../api/nodeApi';
 import type { NodeFormData } from '../schemas/nodeForm';
+import './NodeEditPage.css';
 
 /**
  * 노드 수정 페이지
@@ -18,7 +18,6 @@ export function NodeEditPage() {
   const [nodeData, setNodeData] = useState<NodeFormData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
 
   // 노드 데이터 로딩
   useEffect(() => {
@@ -31,10 +30,12 @@ export function NodeEditPage() {
 
       try {
         setIsLoading(true);
-        const node = await getNode(Number(id));
+        const response = await nodeApi.getById(id);
+        const node = response.data.data;
         setNodeData({
-          name: node.name,
-          description: node.description || '',
+          title: node.title,
+          content: node.content || '',
+          type: node.type || 'note',
         });
         setError(null);
       } catch (err) {
@@ -56,7 +57,7 @@ export function NodeEditPage() {
 
     try {
       setError(null);
-      await updateNode(Number(id), data);
+      await nodeApi.update(id, data);
       navigate('/nodes');
     } catch (err) {
       const errorMessage =
@@ -65,25 +66,15 @@ export function NodeEditPage() {
     }
   };
 
-  const handleDelete = async () => {
-    if (!id) return;
-
-    try {
-      await deleteNode(Number(id));
-      navigate('/nodes');
-    } catch (err) {
-      const errorMessage =
-        err instanceof Error ? err.message : '노드 삭제에 실패했습니다';
-      setError(errorMessage);
-      setIsDeleteModalOpen(false);
-    }
+  const handleCancel = () => {
+    navigate('/nodes');
   };
 
   if (isLoading) {
     return (
-      <div className="max-w-2xl mx-auto px-4 py-8">
-        <div className="text-center">
-          <p className="text-gray-600">로딩 중...</p>
+      <div className="node-edit-page-container">
+        <div className="node-edit-loading">
+          <p>로딩 중...</p>
         </div>
       </div>
     );
@@ -91,11 +82,8 @@ export function NodeEditPage() {
 
   if (error && !nodeData) {
     return (
-      <div className="max-w-2xl mx-auto px-4 py-8">
-        <div
-          className="p-4 text-sm text-red-700 bg-red-100 rounded-md"
-          role="alert"
-        >
+      <div className="node-edit-error-container">
+        <div className="node-edit-error-alert" role="alert">
           {error}
         </div>
       </div>
@@ -103,44 +91,27 @@ export function NodeEditPage() {
   }
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-8">
-      <h1 className="text-2xl font-bold text-gray-900 mb-6">노드 수정</h1>
+    <div className="node-edit-page-container">
+      <div className="node-edit-header">
+        <h1>노드 수정</h1>
+      </div>
 
       {error && (
-        <div
-          className="mb-4 p-4 text-sm text-red-700 bg-red-100 rounded-md"
-          role="alert"
-        >
+        <div className="node-edit-error-message" role="alert">
           {error}
         </div>
       )}
 
-      <div className="bg-white shadow-sm rounded-lg p-6">
+      <div className="node-edit-card">
         {nodeData && (
           <NodeForm
             mode="edit"
             onSubmit={handleSubmit}
             initialData={nodeData}
+            onCancel={handleCancel}
           />
         )}
-
-        <div className="mt-6 flex justify-between">
-          <button
-            type="button"
-            onClick={() => setIsDeleteModalOpen(true)}
-            className="px-4 py-2 text-sm font-medium text-white bg-red-600 border border-transparent rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
-          >
-            삭제
-          </button>
-        </div>
       </div>
-
-      <DeleteConfirmModal
-        isOpen={isDeleteModalOpen}
-        onClose={() => setIsDeleteModalOpen(false)}
-        onConfirm={handleDelete}
-        nodeName={nodeData?.name || ''}
-      />
     </div>
   );
 }

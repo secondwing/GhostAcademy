@@ -3,6 +3,7 @@
 
 import express from 'express';
 import {
+  getAllNodes,
   createNode,
   getNodeById,
   updateNode,
@@ -10,6 +11,9 @@ import {
 } from '../controllers/nodeController.js';
 
 const router = express.Router();
+
+// GET /api/nodes - 노드 목록 조회
+router.get('/', getAllNodes);
 
 // POST /api/nodes - 노드 생성
 router.post('/', createNode);
