@@ -18,7 +18,8 @@
       "Bash(node scripts/migrate-image-id.js:*)",
       "Bash(node -e:*)",
       "Read(//c/**)",
-      "SlashCommand(/alfred:3-sync)"
+      "SlashCommand(/alfred:3-sync)",
+      "Bash(git diff:*)"
     ],
     "deny": [],
     "ask": []
