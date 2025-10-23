@@ -22,7 +22,7 @@ export const nodeFormSchema = z.object({
     .max(100, '제목은 100자 이하여야 합니다'),
   content: z
     .string()
-    .max(10000, '내용은 10000자 이하여야 합니다')
+    .max(100000, '내용은 100000자 이하여야 합니다') // 이미지 URL 저장을 위해 제한 완화
     .default(''),
   type: z
     .enum(NODE_TYPES, {
