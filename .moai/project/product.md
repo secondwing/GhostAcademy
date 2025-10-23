@@ -3,7 +3,7 @@ id: PRODUCT-001
 version: 0.2.0
 status: active
 created: 2025-10-17
-updated: 2025-10-22
+updated: 2025-10-23
 author: @moon
 priority: critical
 ---
@@ -86,9 +86,9 @@ Ghost Academy는 IT 관련 분야에 대해, **지식을 배우는 속도를 극
 - **콘텐츠 레벨**: 콘텐츠 제작자가 Low-Level 연결 노드 작성
 - **탐색 UX**: 사용자가 클릭 몇 번으로 추상화 레벨을 오갈 수 있도록
 
-**현재 구현 상태**: ⚠️ Phase 1 (부분 구현 중)
+**현재 구현 상태**: ✅ Phase 1에서 구현 완료
 - ✅ 노드 간 하이퍼링크: Markdown 내부 링크 지원
-- ❌ 지식 그래프 시각화: Phase 1 후반부에 구현 예정
+- ✅ 지식 그래프 시각화: D3.js 기반 인터랙티브 그래프 (GRAPH-001)
 
 ---
 
@@ -239,16 +239,16 @@ Ghost Academy는 다음과 같은 사용자를 대상으로 합니다:
    - Markdown 이미지 문법: `![alt text](image-url)`
    - 상태: 이미지 업로드 API 필요 (향후 구현)
 
-5. ❌ **노드 연결 그래프 시각화**
-   - 기술 스택: D3.js 또는 Cytoscape.js
-   - 상태: Phase 1 후반부 구현 예정 (SPEC-002)
+5. ✅ **노드 연결 그래프 시각화**
+   - 기술 스택: D3.js
+   - 상태: 구현 완료 (GRAPH-001)
 
 #### Phase 1 완료 기준
 - [x] 노드 CRUD API (NODE-001)
 - [x] 페이지 라우팅 (ROUTE-001)
 - [x] 폼 UI (FORM-001)
-- [ ] 지식 그래프 시각화 (SPEC-002 예정)
-- [ ] 노드 간 prerequisite 관계 정의
+- [x] 지식 그래프 시각화 (GRAPH-001)
+- [x] 노드 간 prerequisite 관계 정의 (LINK-001)
 
 ---
 
@@ -360,23 +360,15 @@ Ghost Academy는 다음과 같은 사용자를 대상으로 합니다:
    - Status: Completed (v0.1.0)
    - 구현: 생성/수정 페이지, 폼 검증, 삭제 확인 모달
 
-#### 진행 예정 SPEC
-4. ❌ **SPEC-GRAPH-001**: 지식 그래프 시각화 (Phase 1 핵심)
-   - 우선순위: Critical
-   - 구현 내용:
-     - D3.js 또는 Cytoscape.js 기반 인터랙티브 그래프
-     - 노드 간 prerequisite 관계 시각화
-     - 줌, 드래그, 클릭 인터랙션
-     - 현재 학습 위치 하이라이트
-   - 의존성: NODE-001 완료 필요
+4. ✅ **SPEC-GRAPH-001**: 지식 그래프 시각화 (Phase 1 핵심)
+   - Status: Completed (v0.1.0)
+   - 구현: D3.js 기반 인터랙티브 그래프, 노드 간 관계 시각화, 줌/드래그 인터랙션
 
-5. ❌ **SPEC-LINK-001**: 노드 간 prerequisite 관계 정의 시스템
-   - 우선순위: High
-   - 구현 내용:
-     - 노드 생성/수정 시 prerequisite 노드 선택 UI
-     - prerequisite 관계 저장 (MongoDB)
-     - 순환 의존성 방지 로직
-   - 의존성: NODE-001, FORM-001 완료 필요
+5. ✅ **SPEC-LINK-001**: 노드 간 prerequisite 관계 정의 시스템
+   - Status: Completed (v0.1.0)
+   - 구현: prerequisite 관계 저장, 순환 의존성 방지 로직
+
+#### 진행 예정 SPEC
 
 6. ❌ **SPEC-IMAGE-001**: 이미지 업로드 및 관리 시스템
    - 우선순위: Medium
