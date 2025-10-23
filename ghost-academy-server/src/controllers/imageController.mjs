@@ -1,11 +1,12 @@
 // @CODE:IMAGE-001:CONTROLLER | SPEC: SPEC-IMAGE-001.md
 
 import { v4 as uuidv4 } from 'uuid';
-import { createRequire } from 'module';
 import path from 'path';
+import Image from '../models/Image.js';
+import { createRequire } from 'module';
 
+// imageValidator와 imageStorage는 CommonJS이므로 require 필요
 const require = createRequire(import.meta.url);
-const Image = require('../models/Image.js');
 const { validateImageFile, sanitizeFilename } = require('../utils/imageValidator.js');
 const { LocalFileStorage } = require('../utils/imageStorage.js');
 

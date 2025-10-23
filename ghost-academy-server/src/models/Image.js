@@ -9,7 +9,7 @@
  * - 타임스탬프 자동 관리
  */
 
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const imageSchema = new mongoose.Schema(
   {
@@ -86,4 +86,4 @@ imageSchema.index({ nodeId: 1, createdAt: -1 }); // 노드별 최신 이미지 �
 
 const Image = mongoose.model('Image', imageSchema);
 
-module.exports = Image;
+export default Image;
