@@ -135,6 +135,7 @@ export function NodeForm({ mode, onSubmit, initialData, onCancel }: NodeFormProp
               value={field.value || ''}
               onChange={field.onChange}
               onNodeLinkInsert={handleNodeLinkInsert}
+              nodeId={initialData?._id} // IMAGE-001: 이미지 업로드 시 노드 연결
             />
           )}
         />

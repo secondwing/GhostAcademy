@@ -1,8 +1,10 @@
 // @CODE:EDITOR-001:UI | SPEC: .moai/specs/SPEC-EDITOR-001/spec.md | TEST: tests/components/editor/MarkdownEditor.test.tsx
+// @CODE:IMAGE-001:UI | SPEC: .moai/specs/SPEC-IMAGE-001/spec.md
 import { useRef, useEffect } from 'react';
 import { Editor } from '@toast-ui/react-editor';
 import '@toast-ui/editor/dist/toastui-editor.css';
 import './MarkdownEditor.css';
+import { uploadImage } from '../../api/imageApi';
 
 /**
  * MarkdownEditor Props
@@ -12,6 +14,7 @@ interface MarkdownEditorProps {
   onChange: (value: string) => void;
   onNodeLinkInsert?: () => void;
   height?: string;
+  nodeId?: string; // 이미지 업로드 시 노드 연결용 (IMAGE-001)
 }
 
 /**
@@ -33,6 +36,7 @@ export function MarkdownEditor({
   onChange,
   onNodeLinkInsert,
   height = '500px',
+  nodeId,
 }: MarkdownEditorProps) {
   const editorRef = useRef<Editor>(null);
 
@@ -73,6 +77,36 @@ export function MarkdownEditor({
     }
   };
 
+  // IMAGE-001: 이미지 업로드 핸들러 (서버 업로드 후 URL 반환)
+  const handleImageUpload = async (
+    blob: Blob | File,
+    callback: (url: string, altText: string) => void
+  ) => {
+    try {
+      // Blob을 File로 변환
+      const file = blob instanceof File
+        ? blob
+        : new File([blob], 'image.png', { type: blob.type });
+
+      // 서버에 업로드
+      const response = await uploadImage(file, nodeId);
+
+      if (response.success && response.data) {
+        // 성공: 서버에서 받은 URL을 에디터에 삽입
+        callback(response.data.url, 'uploaded image');
+      } else {
+        console.error('Image upload failed:', response.error);
+        alert('이미지 업로드에 실패했습니다: ' + (response.error?.message || '알 수 없는 오류'));
+      }
+    } catch (error) {
+      console.error('Image upload error:', error);
+      alert('이미지 업로드 중 오류가 발생했습니다.');
+    }
+
+    // false 반환: Toast UI의 기본 동작(base64) 방지
+    return false;
+  };
+
   return (
     <div className="markdown-editor-wrapper">
       {/* UR-03: "노드 링크 삽입" 버튼 */}
@@ -102,9 +136,13 @@ export function MarkdownEditor({
           ['heading', 'bold', 'italic', 'strike'],
           ['hr', 'quote'],
           ['ul', 'ol', 'task'],
-          ['table', 'link'],
+          ['table', 'link', 'image'], // IMAGE-001: 이미지 버튼 추가
           ['code', 'codeblock'],
         ]}
+        hooks={{
+          // IMAGE-001: 이미지 업로드 시 서버로 전송 후 URL 반환
+          addImageBlobHook: handleImageUpload,
+        }}
       />
     </div>
   );
