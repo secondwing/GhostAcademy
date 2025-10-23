@@ -1,5 +1,5 @@
 // @CODE:NODE-001:UI | SPEC: .moai/specs/SPEC-NODE-001/spec.md
-// @CODE:IMAGE-001:UI | SPEC: .moai/specs/SPEC-IMAGE-001/spec.md (이미지 크기 조절 지원)
+// @CODE:IMAGE-001:UI | SPEC: .moai/specs/SPEC-IMAGE-001/spec.md (이미지 크기 조절 지원 - 쿼리 파라미터 방식)
 import { marked } from 'marked';
 import { useEffect, useState } from 'react';
 import DOMPurify from 'dompurify';
@@ -21,27 +21,38 @@ export function MarkdownRenderer({ content, className = '' }: MarkdownRendererPr
   useEffect(() => {
     const renderMarkdown = async () => {
       try {
-        // IMAGE-001: HTML 태그 허용 (이미지 크기 조절)
-        // marked 옵션 설정: HTML을 raw HTML로 처리
+        console.log('[MarkdownRenderer] Starting render, content length:', content?.length);
+
+        let processedContent = content || '';
+
+        // 0. escape된 HTML 복원 (기존 데이터 호환성)
+        const hasEscapedHtml = /&(lt|gt|amp|quot|#\d+);/.test(processedContent);
+        if (hasEscapedHtml) {
+          console.log('[MarkdownRenderer] Detected escaped HTML, unescaping...');
+          const tempDiv = document.createElement('div');
+          tempDiv.innerHTML = processedContent;
+          processedContent = tempDiv.textContent || tempDiv.innerText || processedContent;
+        }
+
+        // IMAGE-001: 쿼리 파라미터 방식
+        // ![image](/api/images/id?width=300) 형식으로 저장되어 있음
+        // 서버가 쿼리 파라미터를 읽어 리사이징하므로 클라이언트는 단순 렌더링만 수행
+
+        // 1. marked 기본 설정
         marked.use({
           mangle: false,
           headerIds: false,
         });
 
-        // 0. escape된 HTML 복원 (기존 데이터 호환성)
-        let processedContent = content || '';
-        // &lt; → <, &gt; → >, &amp; → & 등 복원
-        const tempDiv = document.createElement('div');
-        tempDiv.innerHTML = processedContent;
-        processedContent = tempDiv.textContent || tempDiv.innerText || processedContent;
-
-        // 1. marked로 마크다운 파싱 (HTML 포함)
+        // 2. marked로 마크다운 파싱
         const rendered = await marked.parse(processedContent, {
           breaks: true,
           gfm: true,
         });
 
-        // 2. DOMPurify로 sanitize (img 태그와 속성 허용)
+        console.log('[MarkdownRenderer] After marked.parse:', rendered?.substring(0, 300));
+
+        // 3. DOMPurify로 sanitize
         const sanitized = DOMPurify.sanitize(rendered, {
           ALLOWED_TAGS: [
             'p', 'br', 'strong', 'em', 'u', 's', 'code', 'pre',
@@ -58,6 +69,8 @@ export function MarkdownRenderer({ content, className = '' }: MarkdownRendererPr
             'class'
           ],
         });
+
+        console.log('[MarkdownRenderer] After DOMPurify:', sanitized?.substring(0, 300));
 
         setHtml(sanitized);
       } catch (error) {

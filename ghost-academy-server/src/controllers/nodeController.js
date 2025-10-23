@@ -126,6 +126,10 @@ export const updateNode = async (req, res) => {
   try {
     const { title, content, type, tags, prerequisite } = req.body;
 
+    console.log('🟡 [UPDATE] Node ID:', req.params.id);
+    console.log('🟡 [UPDATE] Content length:', content?.length);
+    console.log('🟡 [UPDATE] Content preview:', content?.substring(0, 200));
+
     const node = await Node.findByIdAndUpdate(
       req.params.id,
       { title, content, type, tags, prerequisite }, // @CODE:EDITOR-001:DATA | prerequisite 업데이트
@@ -138,6 +142,9 @@ export const updateNode = async (req, res) => {
         message: '노드를 찾을 수 없습니다',
       });
     }
+
+    console.log('✅ [UPDATE] Node saved, content length:', node.content?.length);
+    console.log('✅ [UPDATE] Saved content preview:', node.content?.substring(0, 200));
 
     res.status(200).json({
       success: true,

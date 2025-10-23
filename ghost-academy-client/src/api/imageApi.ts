@@ -13,6 +13,21 @@ export interface ImageMetadata {
   mimeType: string;
 }
 
+// IMAGE-001: 이미지 메타데이터 타입 (DB 저장용)
+export interface ImageMetadataType {
+  width?: number;
+  height?: number;
+  align?: 'left' | 'center' | 'right';
+  crop?: {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+  };
+  rotation?: number;
+  filter?: string;
+}
+
 export interface ApiResponse<T> {
   success: boolean;
   data: T;
@@ -75,10 +90,47 @@ export const deleteImage = async (imageId: string): Promise<ApiResponse<{ messag
   return response.data;
 };
 
+/**
+ * IMAGE-001: 이미지 메타데이터 업데이트 API
+ *
+ * @param imageId - 이미지 ID
+ * @param metadata - 업데이트할 메타데이터 (부분 업데이트)
+ * @returns 업데이트된 메타데이터
+ */
+export const updateImageMetadata = async (
+  imageId: string,
+  metadata: Partial<ImageMetadataType>
+): Promise<ApiResponse<{ imageId: string; metadata: ImageMetadataType }>> => {
+  const response = await axios.patch<ApiResponse<{ imageId: string; metadata: ImageMetadataType }>>(
+    `${API_URL}/api/images/${imageId}/metadata`,
+    metadata
+  );
+
+  return response.data;
+};
+
+/**
+ * IMAGE-001: 이미지 메타데이터 조회 API
+ *
+ * @param imageId - 이미지 ID
+ * @returns 이미지 메타데이터
+ */
+export const getImageMetadata = async (
+  imageId: string
+): Promise<ApiResponse<{ imageId: string; metadata: ImageMetadataType }>> => {
+  const response = await axios.get<ApiResponse<{ imageId: string; metadata: ImageMetadataType }>>(
+    `${API_URL}/api/images/${imageId}/metadata`
+  );
+
+  return response.data;
+};
+
 export const imageApi = {
   uploadImage,
   getImageUrl,
   deleteImage,
+  updateImageMetadata,
+  getImageMetadata,
 };
 
 export default imageApi;

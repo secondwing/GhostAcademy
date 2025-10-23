@@ -59,6 +59,11 @@ export function NodeEditPage() {
 
     try {
       setError(null);
+      console.log('[NodeEditPage] Submitting data:', {
+        title: data.title,
+        contentLength: data.content?.length,
+        contentPreview: data.content?.substring(0, 200)
+      });
       await nodeApi.update(id, data);
       navigate('/nodes');
     } catch (err) {

@@ -5,7 +5,7 @@ import './ImageSizeModal.css';
 interface ImageSizeModalProps {
   isOpen: boolean;
   imageUrl: string;
-  onConfirm: (imageMarkdown: string) => void;
+  onConfirm: (imageUrl: string) => void; // URL만 반환
   onCancel: () => void;
 }
 
@@ -32,23 +32,37 @@ export function ImageSizeModal({ isOpen, imageUrl, onConfirm, onCancel }: ImageS
   if (!isOpen) return null;
 
   const handleConfirm = () => {
-    let markdown = '';
+    console.log('[ImageSizeModal] handleConfirm called');
+    console.log('[ImageSizeModal] selectedSize:', selectedSize);
+    console.log('[ImageSizeModal] imageUrl:', imageUrl);
+
+    // IMAGE-001: imageUrl에서 기본 URL 추출 (쿼리 파라미터 제거)
+    // 형식: /api/images/{imageId} 또는 http://localhost:3000/api/images/{imageId}?width=300
+    const baseUrlMatch = imageUrl.match(/^([^?]+)/);
+    const baseUrl = baseUrlMatch ? baseUrlMatch[1] : imageUrl;
+
+    let finalUrl = baseUrl;
 
     if (selectedSize === 'original') {
-      // 원본 크기: 일반 마크다운
-      markdown = `![image](${imageUrl})`;
+      // 원본 크기: 쿼리 파라미터 없음
+      finalUrl = baseUrl;
     } else if (selectedSize === 'custom') {
-      // 커스텀 크기: HTML img 태그
-      const widthAttr = customWidth ? `width="${customWidth}"` : '';
-      const heightAttr = customHeight ? `height="${customHeight}"` : '';
-      markdown = `<img src="${imageUrl}" ${widthAttr} ${heightAttr} alt="image">`;
+      // 커스텀 크기: 쿼리 파라미터 추가
+      const params = new URLSearchParams();
+      if (customWidth) params.append('width', customWidth);
+      if (customHeight) params.append('height', customHeight);
+      finalUrl = `${baseUrl}?${params.toString()}`;
     } else {
-      // 프리셋 크기: HTML img 태그
+      // 프리셋 크기: width 쿼리 파라미터 추가
       const width = SIZE_PRESETS[selectedSize].width;
-      markdown = `<img src="${imageUrl}" width="${width}" alt="image">`;
+      if (width) {
+        finalUrl = `${baseUrl}?width=${width}`;
+      }
     }
 
-    onConfirm(markdown);
+    console.log('[ImageSizeModal] Generated URL with query params:', finalUrl);
+
+    onConfirm(finalUrl);
     resetState();
   };
 

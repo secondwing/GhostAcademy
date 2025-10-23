@@ -17,7 +17,8 @@
   border-radius: 4px 4px 0 0;
 }
 
-.markdown-editor-insert-link-btn {
+.markdown-editor-insert-link-btn,
+.markdown-editor-resize-image-btn {
   display: flex;
   align-items: center;
   gap: 0.25rem;
@@ -31,12 +32,14 @@
   transition: all 0.2s;
 }
 
-.markdown-editor-insert-link-btn:hover {
+.markdown-editor-insert-link-btn:hover,
+.markdown-editor-resize-image-btn:hover {
   background-color: #e9ecef;
   border-color: #adb5bd;
 }
 
-.markdown-editor-insert-link-btn:active {
+.markdown-editor-insert-link-btn:active,
+.markdown-editor-resize-image-btn:active {
   background-color: #dee2e6;
 }
 

@@ -14,7 +14,7 @@ import mongoose from 'mongoose';
 const imageSchema = new mongoose.Schema(
   {
     // UUID 기반 고유 식별자
-    id: {
+    imageId: {
       type: String,
       required: [true, '이미지 ID는 필수입니다.'],
       unique: true,
@@ -63,6 +63,31 @@ const imageSchema = new mongoose.Schema(
     url: {
       type: String,
       required: [true, 'URL은 필수입니다.']
+    },
+
+    // 이미지 메타데이터 (Phase 1: 크기 조절, Phase 2-3: 정렬/자르기/회전/필터)
+    metadata: {
+      type: {
+        width: { type: Number, min: 0 },        // 표시 너비 (px)
+        height: { type: Number, min: 0 },       // 표시 높이 (px)
+        align: {
+          type: String,
+          enum: ['left', 'center', 'right'],
+          default: undefined
+        },  // 정렬 (Phase 2)
+        crop: {                                  // 자르기 (Phase 3)
+          type: {
+            x: Number,
+            y: Number,
+            width: Number,
+            height: Number
+          },
+          default: undefined
+        },
+        rotation: { type: Number, min: 0, max: 360 },  // 회전 각도 (Phase 3)
+        filter: { type: String }                        // 필터 이름 (Phase 3)
+      },
+      default: {}
     }
   },
   {

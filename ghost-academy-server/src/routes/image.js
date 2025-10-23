@@ -2,7 +2,13 @@
 
 import express from 'express';
 import multer from 'multer';
-import { uploadImage, getImage, deleteImage } from '../controllers/imageController.mjs';
+import {
+  uploadImage,
+  getImage,
+  deleteImage,
+  updateImageMetadata,
+  getImageMetadata
+} from '../controllers/imageController.mjs';
 
 const router = express.Router();
 
@@ -29,6 +35,12 @@ router.post('/upload', upload.single('image'), uploadImage);
 
 // GET /api/images/:imageId - 이미지 조회
 router.get('/:imageId', getImage);
+
+// GET /api/images/:imageId/metadata - 이미지 메타데이터 조회 (IMAGE-001)
+router.get('/:imageId/metadata', getImageMetadata);
+
+// PATCH /api/images/:imageId/metadata - 이미지 메타데이터 업데이트 (IMAGE-001)
+router.patch('/:imageId/metadata', updateImageMetadata);
 
 // DELETE /api/images/:imageId - 이미지 삭제
 router.delete('/:imageId', deleteImage);
