@@ -8,6 +8,14 @@ import { LocalFileStorage } from '../utils/imageStorage.js';
 
 const storage = new LocalFileStorage();
 
+// 서버 URL 설정 (환경 변수 또는 기본값)
+const getServerUrl = () => {
+  const host = process.env.SERVER_HOST || 'localhost';
+  const port = process.env.PORT || 3000;
+  const protocol = process.env.SERVER_PROTOCOL || 'http';
+  return `${protocol}://${host}:${port}`;
+};
+
 export async function uploadImage(req, res) {
   try {
     if (!req.file) {
@@ -31,7 +39,9 @@ export async function uploadImage(req, res) {
 
     await storage.save(buffer, { filename, mimeType: mimetype });
 
-    const imageUrl = `/api/images/${imageId}`;
+    // 절대 URL 생성 (클라이언트가 다른 포트에서 실행될 수 있음)
+    const serverUrl = getServerUrl();
+    const imageUrl = `${serverUrl}/api/images/${imageId}`;
     await Image.create({
       id: imageId,
       nodeId: nodeId || null,

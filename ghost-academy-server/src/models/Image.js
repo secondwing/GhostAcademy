@@ -41,13 +41,13 @@ const imageSchema = new mongoose.Schema(
       default: ''
     },
 
-    // MIME 타입 (image/jpeg, image/png, image/webp)
+    // MIME 타입 (image/jpeg, image/png, image/webp, image/svg+xml)
     mimeType: {
       type: String,
       required: [true, 'MIME 타입은 필수입니다.'],
       enum: {
-        values: ['image/jpeg', 'image/png', 'image/webp'],
-        message: '허용된 MIME 타입이 아닙니다. (jpeg, png, webp만 허용)'
+        values: ['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml'],
+        message: '허용된 MIME 타입이 아닙니다. (jpeg, png, webp, svg만 허용)'
       }
     },
 

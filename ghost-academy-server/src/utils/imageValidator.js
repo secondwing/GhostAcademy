@@ -4,7 +4,7 @@
  * 이미지 파일 검증 유틸리티
  *
  * 기능:
- * - MIME 타입 검증 (jpeg, png, webp만 허용)
+ * - MIME 타입 검증 (jpeg, png, webp, svg 허용)
  * - 파일 크기 검증 (5MB 제한)
  * - Magic Number 검증 (파일 시그니처 확인)
  * - 파일명 Sanitization (보안)
@@ -19,7 +19,7 @@ const MAGIC_NUMBERS = {
   'image/webp': [0x52, 0x49, 0x46, 0x46] // RIFF
 };
 
-const ALLOWED_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+const ALLOWED_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml'];
 
 /**
  * 이미지 파일 검증
@@ -57,7 +57,7 @@ function validateImageFile(fileBuffer, mimeType, size) {
       isValid: false,
       error: {
         code: 'INVALID_MIME_TYPE',
-        message: `허용된 형식이 아닙니다. (허용: jpeg, png, webp)`
+        message: `허용된 형식이 아닙니다. (허용: jpeg, png, webp, svg)`
       }
     };
   }
@@ -129,6 +129,15 @@ function detectMimeTypeByMagicNumber(fileBuffer) {
       fileBuffer[10] === 0x42 &&
       fileBuffer[11] === 0x50) {
     return 'image/webp';
+  }
+
+  // SVG 검증 (XML 기반 텍스트)
+  // SVG는 <?xml, <svg, <!DOCTYPE 등으로 시작할 수 있음
+  const textContent = fileBuffer.toString('utf8', 0, Math.min(200, fileBuffer.length)).trim();
+  if (textContent.startsWith('<?xml') ||
+      textContent.startsWith('<svg') ||
+      textContent.includes('<svg')) {
+    return 'image/svg+xml';
   }
 
   return null;

@@ -15,11 +15,11 @@ const upload = multer({
   },
   fileFilter: (req, file, cb) => {
     // MIME 타입 사전 검증
-    const allowed = ['image/jpeg', 'image/png', 'image/webp'];
+    const allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml'];
     if (allowed.includes(file.mimetype)) {
       cb(null, true);
     } else {
-      cb(new Error('Invalid file type. Only JPEG, PNG, WebP allowed.'));
+      cb(new Error('Invalid file type. Only JPEG, PNG, WebP, SVG allowed.'));
     }
   }
 });
