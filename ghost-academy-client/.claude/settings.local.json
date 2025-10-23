@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/moon/Desktop/_ROOT/001_Project/project_Ghost_Academy/code_Ghost_Academy/.moai/project/**)",
+      "Read(//c/Users/moon/Desktop/_ROOT/001_Project/project_Ghost_Academy/code_Ghost_Academy/.moai/**)",
+      "WebFetch(domain:www.npmjs.com)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git checkout:*)",
+      "Read(//c/Users/moon/Desktop/_ROOT/001_Project/project_Ghost_Academy/code_Ghost_Academy/**)",
+      "WebSearch",
+      "Bash(npm install:*)",
+      "Bash(npm test:*)",
+      "Bash(npx jest:*)",
+      "Bash(curl:*)",
+      "Bash(cat:*)",
+      "Bash(npm run dev)",
+      "Bash(node scripts/migrate-image-id.js:*)",
+      "Bash(node -e:*)",
+      "Read(//c/**)",
+      "SlashCommand(/alfred:3-sync)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

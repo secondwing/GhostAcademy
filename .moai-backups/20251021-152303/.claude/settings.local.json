@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm test -- NodeEditor.test.tsx --run --no-coverage)",
+      "Bash(npm test -- CodeBlock.test.tsx --run --no-coverage)",
+      "Bash(npm test -- useDebounce.test.ts --run --no-coverage)",
+      "Bash(npm test -- --run --no-coverage)",
+      "Bash(npm test -- LoadingSpinner.test.tsx --run --no-coverage)",
+      "Bash(npm test -- NodeCard.test.tsx --run --no-coverage)",
+      "Bash(npm test -- Header.test.tsx --run --no-coverage)",
+      "Bash(npm test -- HomePage.test.tsx --run --no-coverage)",
+      "Bash(npm test -- NodeListPage.test.tsx --run --no-coverage)",
+      "Bash(npm test -- NodeDetailPage.test.tsx --run --no-coverage)",
+      "Bash(npm test -- NotFoundPage.test.tsx --run --no-coverage)",
+      "Bash(npm run build)",
+      "Bash(npm run dev)",
+      "Bash(npm install react-hook-form@^7.65.0 zod@^4.1.12 @hookform/resolvers@^5.1.1)",
+      "Bash(npm test -- nodeForm.test.ts --run --no-coverage)",
+      "Bash(npm test -- src/components/form/NodeForm.test.tsx --run --no-coverage)",
+      "Bash(npm install --save-dev @testing-library/user-event)",
+      "Bash(npm test -- src/components/form/DeleteConfirmModal.test.tsx --run --no-coverage)",
+      "Bash(npm test -- src/pages/NodeCreatePage.test.tsx --run --no-coverage)",
+      "Bash(npm test -- src/pages/NodeEditPage.test.tsx --run --no-coverage)",
+      "Bash(npm run lint)",
+      "Bash(npm install --save-dev globals @eslint/js)",
+      "Bash(npm install --save-dev typescript-eslint)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

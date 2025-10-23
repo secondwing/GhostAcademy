@@ -1,6 +1,6 @@
 ---
 id: PRODUCT-001
-version: 0.2.0
+version: 0.2.1
 status: active
 created: 2025-10-17
 updated: 2025-10-23
@@ -11,6 +11,16 @@ priority: critical
 # Ghost Academy Product Definition
 
 ## HISTORY
+
+### v0.2.1 (2025-10-23)
+- **CHANGED**: Phase 1 진행 상황 업데이트
+- **COMPLETED**: SPEC-IMAGE-001 (이미지 업로드 및 관리 시스템) v0.2.0
+- **AUTHOR**: @moon + @Alfred
+- **DETAILS**:
+  - 이미지 업로드 API 구현 완료 (로컬 스토리지)
+  - 쿼리 파라미터 기반 이미지 리사이징 (sharp)
+  - Toast UI Editor 이미지 크기 선택 모달
+  - Phase 1 핵심 기능 100% 완료
 
 ### v0.2.0 (2025-10-22)
 - **CHANGED**: 전체 프로덕트 방향성 재정의
@@ -231,13 +241,14 @@ Ghost Academy는 다음과 같은 사용자를 대상으로 합니다:
    - 코드 블록 + 실행 환경 지원
    - 상태: 구현 완료
 
-3. ⚠️ **노드 간 하이퍼링크 연결**
+3. ✅ **노드 간 하이퍼링크 연결**
    - Markdown 내부 링크 형태: `[링크 텍스트](/nodes/{id})`
-   - 상태: 기술적으로 가능, 콘텐츠 작성 필요
+   - 상태: 구현 완료 (콘텐츠 작성 가능)
 
-4. ⚠️ **이미지 삽입 지원**
-   - Markdown 이미지 문법: `![alt text](image-url)`
-   - 상태: 이미지 업로드 API 필요 (향후 구현)
+4. ✅ **이미지 삽입 지원**
+   - Markdown 이미지 문법: `![image](/api/images/id?width=300)`
+   - 상태: 구현 완료 (IMAGE-001 v0.2.0)
+   - 기능: 이미지 업로드, 크기 조절, 쿼리 파라미터 기반 리사이징
 
 5. ✅ **노드 연결 그래프 시각화**
    - 기술 스택: D3.js
@@ -249,6 +260,7 @@ Ghost Academy는 다음과 같은 사용자를 대상으로 합니다:
 - [x] 폼 UI (FORM-001)
 - [x] 지식 그래프 시각화 (GRAPH-001)
 - [x] 노드 간 prerequisite 관계 정의 (LINK-001)
+- [x] 이미지 업로드 및 관리 (IMAGE-001)
 
 ---
 
@@ -368,15 +380,17 @@ Ghost Academy는 다음과 같은 사용자를 대상으로 합니다:
    - Status: Completed (v0.1.0)
    - 구현: prerequisite 관계 저장, 순환 의존성 방지 로직
 
-#### 진행 예정 SPEC
+6. ✅ **SPEC-IMAGE-001**: 이미지 업로드 및 관리 시스템
+   - Status: Completed (v0.2.0)
+   - 구현:
+     - 이미지 업로드 API (로컬 스토리지)
+     - 쿼리 파라미터 기반 이미지 리사이징 (sharp)
+     - Markdown 이미지 문법 지원 (`![image](/api/images/id?width=300)`)
+     - Toast UI Editor 이미지 크기 선택 모달
+     - 노드 삭제 시 연결된 이미지 cascade 삭제
+   - 아키텍처: 쿼리 파라미터 방식 (v0.2.0에서 DB 메타데이터 방식에서 전환)
 
-6. ❌ **SPEC-IMAGE-001**: 이미지 업로드 및 관리 시스템
-   - 우선순위: Medium
-   - 구현 내용:
-     - 이미지 업로드 API
-     - S3 또는 로컬 스토리지 연동
-     - Markdown 이미지 문법 지원
-   - 의존성: NODE-001 완료 필요
+#### 진행 예정 SPEC
 
 ---
 
