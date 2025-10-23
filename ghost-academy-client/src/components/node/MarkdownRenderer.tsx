@@ -2,6 +2,7 @@
 // @CODE:IMAGE-001:UI | SPEC: .moai/specs/SPEC-IMAGE-001/spec.md (이미지 크기 조절 지원)
 import { marked } from 'marked';
 import { useEffect, useState } from 'react';
+import DOMPurify from 'dompurify';
 import './MarkdownRenderer.css';
 
 interface MarkdownRendererProps {
@@ -21,12 +22,32 @@ export function MarkdownRenderer({ content, className = '' }: MarkdownRendererPr
     const renderMarkdown = async () => {
       try {
         // IMAGE-001: HTML 태그 허용 (이미지 크기 조절)
-        marked.setOptions({
+        // 1. marked로 마크다운 파싱
+        const rendered = await marked.parse(content || '', {
           breaks: true,
           gfm: true,
+          async: false,
         });
-        const rendered = await marked.parse(content || '');
-        setHtml(rendered);
+
+        // 2. DOMPurify로 sanitize (img 태그와 속성 허용)
+        const sanitized = DOMPurify.sanitize(rendered, {
+          ALLOWED_TAGS: [
+            'p', 'br', 'strong', 'em', 'u', 's', 'code', 'pre',
+            'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
+            'ul', 'ol', 'li',
+            'blockquote',
+            'a', 'img',
+            'table', 'thead', 'tbody', 'tr', 'th', 'td',
+            'hr'
+          ],
+          ALLOWED_ATTR: [
+            'href', 'target', 'rel',
+            'src', 'alt', 'width', 'height', 'style',
+            'class'
+          ],
+        });
+
+        setHtml(sanitized);
       } catch (error) {
         console.error('Failed to render markdown:', error);
         setHtml('<p>마크다운 렌더링 중 오류가 발생했습니다.</p>');
