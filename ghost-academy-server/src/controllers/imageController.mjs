@@ -39,9 +39,8 @@ export async function uploadImage(req, res) {
 
     await storage.save(buffer, { filename, mimeType: mimetype });
 
-    // 절대 URL 생성 (클라이언트가 다른 포트에서 실행될 수 있음)
-    const serverUrl = getServerUrl();
-    const imageUrl = `${serverUrl}/api/images/${imageId}`;
+    // 상대 URL 사용 (Vite 프록시 또는 같은 도메인에서 작동)
+    const imageUrl = `/api/images/${imageId}`;
     await Image.create({
       id: imageId,
       nodeId: nodeId || null,
