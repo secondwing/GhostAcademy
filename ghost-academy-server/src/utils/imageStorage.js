@@ -9,8 +9,8 @@
  * - S3 마이그레이션 준비 (인터페이스 기반 설계)
  */
 
-const fs = require('fs').promises;
-const path = require('path');
+import fs from 'fs/promises';
+import path from 'path';
 
 /**
  * ImageStorage 인터페이스 (추상 클래스)
@@ -174,7 +174,7 @@ class LocalFileStorage extends ImageStorage {
   }
 }
 
-module.exports = {
+export {
   ImageStorage,
   LocalFileStorage
 };

@@ -166,7 +166,7 @@ function sanitizeFilename(filename) {
   return sanitized;
 }
 
-module.exports = {
+export {
   validateImageFile,
   sanitizeFilename,
   MAX_FILE_SIZE,

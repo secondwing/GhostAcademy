@@ -3,12 +3,8 @@
 import { v4 as uuidv4 } from 'uuid';
 import path from 'path';
 import Image from '../models/Image.js';
-import { createRequire } from 'module';
-
-// imageValidator와 imageStorage는 CommonJS이므로 require 필요
-const require = createRequire(import.meta.url);
-const { validateImageFile, sanitizeFilename } = require('../utils/imageValidator.js');
-const { LocalFileStorage } = require('../utils/imageStorage.js');
+import { validateImageFile, sanitizeFilename } from '../utils/imageValidator.js';
+import { LocalFileStorage } from '../utils/imageStorage.js';
 
 const storage = new LocalFileStorage();
 
