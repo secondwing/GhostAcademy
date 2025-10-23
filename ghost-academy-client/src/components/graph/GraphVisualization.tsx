@@ -34,13 +34,13 @@ const GraphVisualizationComponent: React.FC<GraphVisualizationProps> = ({
 }) => {
   const svgRef = useRef<SVGSVGElement>(null);
 
-  // Memoize node color mapping
+  // Memoize node color mapping (NodeCard.css와 동일한 색상)
   const getNodeColor = useCallback((type: D3Node['type']): string => {
     const nodeColors: Record<D3Node['type'], string> = {
-      concept: '#3b82f6',    // 파란색
-      exercise: '#10b981',   // 초록색
-      quiz: '#f59e0b',       // 주황색
-      project: '#8b5cf6'     // 보라색
+      concept: '#1e40af',    // 파란색 계열 (concept)
+      practice: '#065f46',   // 초록색 계열 (practice)
+      quiz: '#6b21a8',       // 보라색 계열 (quiz)
+      project: '#9a3412'     // 황색 계열 (project)
     };
     return nodeColors[type];
   }, []);

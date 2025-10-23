@@ -6,7 +6,7 @@
 export interface APINode {
   _id: string;
   title: string;
-  type: 'concept' | 'exercise' | 'quiz' | 'project';
+  type: 'concept' | 'practice' | 'quiz' | 'project';
   prerequisite: string[];
 }
 
@@ -16,7 +16,7 @@ export interface APINode {
 export interface D3Node {
   id: string;
   title: string;
-  type: 'concept' | 'exercise' | 'quiz' | 'project';
+  type: 'concept' | 'practice' | 'quiz' | 'project';
   x?: number;  // Force Simulation이 계산
   y?: number;
   fx?: number | null;  // Fixed position (drag 중)

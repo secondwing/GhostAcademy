@@ -1,4 +1,5 @@
 // @CODE:NODE-001:UI | SPEC: .moai/specs/SPEC-NODE-001/spec.md
+// @CODE:IMAGE-001:UI | SPEC: .moai/specs/SPEC-IMAGE-001/spec.md (이미지 크기 조절 지원)
 import { marked } from 'marked';
 import { useEffect, useState } from 'react';
 import './MarkdownRenderer.css';
@@ -19,6 +20,11 @@ export function MarkdownRenderer({ content, className = '' }: MarkdownRendererPr
   useEffect(() => {
     const renderMarkdown = async () => {
       try {
+        // IMAGE-001: HTML 태그 허용 (이미지 크기 조절)
+        marked.setOptions({
+          breaks: true,
+          gfm: true,
+        });
         const rendered = await marked.parse(content || '');
         setHtml(rendered);
       } catch (error) {
