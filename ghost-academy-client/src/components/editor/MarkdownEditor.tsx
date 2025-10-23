@@ -1,10 +1,11 @@
 // @CODE:EDITOR-001:UI | SPEC: .moai/specs/SPEC-EDITOR-001/spec.md | TEST: tests/components/editor/MarkdownEditor.test.tsx
 // @CODE:IMAGE-001:UI | SPEC: .moai/specs/SPEC-IMAGE-001/spec.md
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import { Editor } from '@toast-ui/react-editor';
 import '@toast-ui/editor/dist/toastui-editor.css';
 import './MarkdownEditor.css';
 import { uploadImage } from '../../api/imageApi';
+import { ImageSizeModal } from './ImageSizeModal';
 
 /**
  * MarkdownEditor Props
@@ -39,6 +40,11 @@ export function MarkdownEditor({
   nodeId,
 }: MarkdownEditorProps) {
   const editorRef = useRef<Editor>(null);
+
+  // IMAGE-001: 이미지 크기 선택 모달 상태
+  const [isSizeModalOpen, setIsSizeModalOpen] = useState(false);
+  const [uploadedImageUrl, setUploadedImageUrl] = useState<string>('');
+  const [imageCallback, setImageCallback] = useState<((url: string, altText: string) => void) | null>(null);
 
   // CR-05: 높이 제약 (최소 400px, 최대 800px)
   const constrainedHeight = (() => {
@@ -77,7 +83,7 @@ export function MarkdownEditor({
     }
   };
 
-  // IMAGE-001: 이미지 업로드 핸들러 (서버 업로드 후 URL 반환)
+  // IMAGE-001: 이미지 업로드 핸들러 (서버 업로드 후 크기 선택 모달 표시)
   const handleImageUpload = async (
     blob: Blob | File,
     callback: (url: string, altText: string) => void
@@ -92,8 +98,10 @@ export function MarkdownEditor({
       const response = await uploadImage(file, nodeId);
 
       if (response.success && response.data) {
-        // 성공: 서버에서 받은 URL을 에디터에 삽입
-        callback(response.data.url, 'uploaded image');
+        // 성공: 크기 선택 모달 표시
+        setUploadedImageUrl(response.data.url);
+        setImageCallback(() => callback);
+        setIsSizeModalOpen(true);
       } else {
         console.error('Image upload failed:', response.error);
         alert('이미지 업로드에 실패했습니다: ' + (response.error?.message || '알 수 없는 오류'));
@@ -105,6 +113,21 @@ export function MarkdownEditor({
 
     // false 반환: Toast UI의 기본 동작(base64) 방지
     return false;
+  };
+
+  // IMAGE-001: 이미지 크기 선택 확인 핸들러
+  const handleSizeConfirm = (imageMarkdown: string) => {
+    if (editorRef.current) {
+      const editorInstance = editorRef.current.getInstance();
+      // 현재 커서 위치에 마크다운 삽입
+      editorInstance.insertText(imageMarkdown);
+    }
+    setIsSizeModalOpen(false);
+  };
+
+  // IMAGE-001: 이미지 크기 선택 취소 핸들러
+  const handleSizeCancel = () => {
+    setIsSizeModalOpen(false);
   };
 
   return (
@@ -140,9 +163,17 @@ export function MarkdownEditor({
           ['code', 'codeblock'],
         ]}
         hooks={{
-          // IMAGE-001: 이미지 업로드 시 서버로 전송 후 URL 반환
+          // IMAGE-001: 이미지 업로드 시 서버로 전송 후 크기 선택 모달 표시
           addImageBlobHook: handleImageUpload,
         }}
+      />
+
+      {/* IMAGE-001: 이미지 크기 선택 모달 */}
+      <ImageSizeModal
+        isOpen={isSizeModalOpen}
+        imageUrl={uploadedImageUrl}
+        onConfirm={handleSizeConfirm}
+        onCancel={handleSizeCancel}
       />
     </div>
   );

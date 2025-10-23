@@ -34,15 +34,25 @@ const GraphVisualizationComponent: React.FC<GraphVisualizationProps> = ({
 }) => {
   const svgRef = useRef<SVGSVGElement>(null);
 
-  // Memoize node color mapping (NodeCard.css와 동일한 색상)
-  const getNodeColor = useCallback((type: D3Node['type']): string => {
-    const nodeColors: Record<D3Node['type'], string> = {
-      concept: '#1e40af',    // 파란색 계열 (concept)
-      practice: '#065f46',   // 초록색 계열 (practice)
-      quiz: '#6b21a8',       // 보라색 계열 (quiz)
-      project: '#9a3412'     // 황색 계열 (project)
+  // Memoize node color mapping (NodeCard.css 배경색과 동일)
+  const getNodeBgColor = useCallback((type: D3Node['type']): string => {
+    const bgColors: Record<D3Node['type'], string> = {
+      concept: '#dbeafe',    // 연한 파란색 (concept)
+      practice: '#d1fae5',   // 연한 초록색 (practice)
+      quiz: '#e9d5ff',       // 연한 보라색 (quiz)
+      project: '#fed7aa'     // 연한 주황색 (project)
     };
-    return nodeColors[type];
+    return bgColors[type];
+  }, []);
+
+  const getNodeStrokeColor = useCallback((type: D3Node['type']): string => {
+    const strokeColors: Record<D3Node['type'], string> = {
+      concept: '#3b82f6',    // 진한 파란색
+      practice: '#10b981',   // 진한 초록색
+      quiz: '#a855f7',       // 진한 보라색
+      project: '#f59e0b'     // 진한 주황색
+    };
+    return strokeColors[type];
   }, []);
 
   useEffect(() => {
@@ -101,9 +111,9 @@ const GraphVisualizationComponent: React.FC<GraphVisualizationProps> = ({
       .join('circle')
       .attr('class', 'node')
       .attr('r', 20)
-      .attr('fill', (d: D3Node) => getNodeColor(d.type))
-      .attr('stroke', '#ffffff')
-      .attr('stroke-width', 2)
+      .attr('fill', (d: D3Node) => getNodeBgColor(d.type))
+      .attr('stroke', (d: D3Node) => getNodeStrokeColor(d.type))
+      .attr('stroke-width', 3)
       .attr('data-type', (d: D3Node) => d.type)
       .attr('cursor', 'pointer')
       .attr('role', 'button')
@@ -185,7 +195,7 @@ const GraphVisualizationComponent: React.FC<GraphVisualizationProps> = ({
     return () => {
       simulation.stop();
     };
-  }, [nodes, edges, width, height, onNodeClick, getNodeColor]);
+  }, [nodes, edges, width, height, onNodeClick, getNodeBgColor, getNodeStrokeColor]);
 
   return (
     <svg
