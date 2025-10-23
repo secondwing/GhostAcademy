@@ -38,10 +38,19 @@ export function MarkdownRenderer({ content, className = '' }: MarkdownRendererPr
         // ![image](/api/images/id?width=300) 형식으로 저장되어 있음
         // 서버가 쿼리 파라미터를 읽어 리사이징하므로 클라이언트는 단순 렌더링만 수행
 
-        // 1. marked 기본 설정
+        // 1. marked 기본 설정 + 이미지 렌더러 커스터마이징
         marked.use({
           mangle: false,
           headerIds: false,
+          renderer: {
+            image(token: any) {
+              // marked v16: token 객체 형식 { href, title, text }
+              const imageUrl = token.href || '';
+              const imageTitle = token.title ? ` title="${token.title}"` : '';
+              const imageAlt = token.text || 'image';
+              return `<img src="${imageUrl}" alt="${imageAlt}"${imageTitle} />`;
+            }
+          }
         });
 
         // 2. marked로 마크다운 파싱
