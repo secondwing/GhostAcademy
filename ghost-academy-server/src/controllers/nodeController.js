@@ -164,7 +164,7 @@ export const updateNode = async (req, res) => {
  */
 export const deleteNode = async (req, res) => {
   try {
-    const node = await Node.findByIdAndDelete(req.params.id);
+    const node = await Node.findById(req.params.id);
 
     if (!node) {
       return res.status(404).json({
@@ -172,6 +172,30 @@ export const deleteNode = async (req, res) => {
         message: '노드를 찾을 수 없습니다',
       });
     }
+
+    // @CODE:IMAGE-001:CASCADE - 노드 삭제 시 연결된 이미지 cascade 삭제
+    if (node.content) {
+      // Markdown에서 이미지 URL 추출: ![...](...) 또는 /api/images/{imageId}
+      const imageUrlPattern = /\/api\/images\/([a-f0-9-]+)/gi;
+      const matches = node.content.matchAll(imageUrlPattern);
+
+      // 동적 import로 imageController 로드
+      const { deleteImageById } = await import('./imageController.mjs');
+
+      for (const match of matches) {
+        const imageId = match[1];
+        try {
+          await deleteImageById(imageId);
+          console.log(`✓ Cascade deleted image: ${imageId}`);
+        } catch (err) {
+          console.error(`✗ Failed to delete image ${imageId}:`, err.message);
+          // 이미지 삭제 실패는 노드 삭제를 막지 않음
+        }
+      }
+    }
+
+    // 노드 삭제
+    await Node.findByIdAndDelete(req.params.id);
 
     res.status(200).json({
       success: true,

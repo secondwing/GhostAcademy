@@ -10,6 +10,7 @@ import dotenv from 'dotenv';
 import connectDatabase from './config/database.js';
 import nodeRoutes from './routes/nodes.js';
 import graphRoutes from './routes/graph.js';
+import imageRoutes from './routes/image.js';
 
 dotenv.config();
 
@@ -38,6 +39,7 @@ app.use('/api/', limiter);
 // Routes
 app.use('/api/nodes/graph', graphRoutes); // Graph routes must be registered before general node routes
 app.use('/api/nodes', nodeRoutes);
+app.use('/api/images', imageRoutes); // Image upload and retrieval routes
 
 // Health Check
 app.get('/health', (_req, res) => {
