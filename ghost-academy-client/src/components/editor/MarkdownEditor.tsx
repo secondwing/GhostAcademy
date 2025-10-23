@@ -119,8 +119,31 @@ export function MarkdownEditor({
   const handleSizeConfirm = (imageMarkdown: string) => {
     if (editorRef.current) {
       const editorInstance = editorRef.current.getInstance();
-      // 현재 커서 위치에 마크다운 삽입
-      editorInstance.insertText(imageMarkdown);
+
+      // HTML 태그인 경우 Markdown 모드로 전환 필요
+      const isHtmlTag = imageMarkdown.trim().startsWith('<');
+
+      if (isHtmlTag) {
+        // Markdown 모드로 전환
+        const currentMode = editorInstance.isMarkdownMode() ? 'markdown' : 'wysiwyg';
+        if (currentMode === 'wysiwyg') {
+          editorInstance.changeMode('markdown');
+        }
+
+        // 현재 마크다운 가져오기
+        const currentMarkdown = editorInstance.getMarkdown();
+        // 마크다운 끝에 새 이미지 추가 (줄바꿈 2개)
+        const newMarkdown = currentMarkdown + '\n\n' + imageMarkdown;
+        editorInstance.setMarkdown(newMarkdown);
+
+        // 원래 모드로 복원
+        if (currentMode === 'wysiwyg') {
+          editorInstance.changeMode('wysiwyg');
+        }
+      } else {
+        // 일반 마크다운은 그대로 삽입
+        editorInstance.insertText(imageMarkdown);
+      }
     }
     setIsSizeModalOpen(false);
   };

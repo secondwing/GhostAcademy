@@ -22,11 +22,23 @@ export function MarkdownRenderer({ content, className = '' }: MarkdownRendererPr
     const renderMarkdown = async () => {
       try {
         // IMAGE-001: HTML 태그 허용 (이미지 크기 조절)
-        // 1. marked로 마크다운 파싱
-        const rendered = await marked.parse(content || '', {
+        // marked 옵션 설정: HTML을 raw HTML로 처리
+        marked.use({
+          mangle: false,
+          headerIds: false,
+        });
+
+        // 0. escape된 HTML 복원 (기존 데이터 호환성)
+        let processedContent = content || '';
+        // &lt; → <, &gt; → >, &amp; → & 등 복원
+        const tempDiv = document.createElement('div');
+        tempDiv.innerHTML = processedContent;
+        processedContent = tempDiv.textContent || tempDiv.innerText || processedContent;
+
+        // 1. marked로 마크다운 파싱 (HTML 포함)
+        const rendered = await marked.parse(processedContent, {
           breaks: true,
           gfm: true,
-          async: false,
         });
 
         // 2. DOMPurify로 sanitize (img 태그와 속성 허용)
